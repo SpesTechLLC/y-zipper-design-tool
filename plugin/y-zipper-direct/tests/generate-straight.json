@@ -1,0 +1,16 @@
+{
+  "entry": "generate-straight",
+  "params": {
+    "teeth_per_rail": 4
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "length_mm": 31.58
+      }
+    },
+    "model": {
+      "body_count": 3
+    }
+  }
+}

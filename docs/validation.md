@@ -1,5 +1,11 @@
 # Validation
 
+## v0.4.0 direct generation on Windows
+
+SolidCraft CLI 0.58.0 validated the package and ran its plugin cases. The native MCP test checked three closed solids in both rail layouts and two closed solids for the slider. It checked the three pairs of interlocked rails and used swept rail envelopes to check six passage pairs. Sampled insertion and rotation positions produced no volumetric interference. In the locked position, lifting the separator 0.8 mm produced interference at the mechanical capture.
+
+The 63.58 mm flat rails and both slider modules were exported as 3MF, reimported as closed meshes, and sliced successfully with the A1 0.4 mm nozzle and 0.20 mm Standard profile in Bambu Studio. The rail test used a TPU profile and the slider used a PLA profile. Physical printing, operation force, and compatibility with the MakerWorld model remain open.
+
 ## Actual results on Windows
 
 SolidCraft desktop and CLI 0.58.0 ran the v0.1.0 review package. The Rust workspace passed **6 unit tests**. `solidcraft-cli plugin check` accepted the component folder and the distribution ZIP. `solidcraft-cli plugin test plugin/y-zipper --require-cases` passed **15 cases** with zero skips.

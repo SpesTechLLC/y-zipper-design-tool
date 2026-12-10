@@ -1,4 +1,5 @@
 mod fittings;
+mod straight;
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -71,6 +72,9 @@ impl Guest for Plugin {
                 "fit_verification": "CAD only. Print a short fit coupon before fabricating longer strips."
             }),
             "list-presets" => decode("presets", PRESETS)?,
+            "validate-straight" => straight::validate(params)?,
+            "generate-straight" => straight::rails(params)?,
+            "generate-locking-slider" => straight::slider(params)?,
             "validate" => {
                 let design = parse_design(params)?;
                 json!({"valid": true, "design": design, "plan": validate(&design)?})
@@ -541,10 +545,10 @@ fn revolve(
     required_id(&reply, "feature")
 }
 
-fn profile<const N: usize>(
+fn profile(
     plane: &Plane,
     name: &str,
-    points: [[f64; 2]; N],
+    points: impl AsRef<[[f64; 2]]>,
     pattern: Option<(u32, f64)>,
 ) -> Result<u64, PluginError> {
     let created = host(
@@ -558,7 +562,7 @@ fn profile<const N: usize>(
     let drawn = host(
         "sketch.line",
         json!({
-            "points": points.as_slice(), "closed": true, "infer": false
+            "points": points.as_ref(), "closed": true, "infer": false
         }),
     )?;
     let fixed = host(

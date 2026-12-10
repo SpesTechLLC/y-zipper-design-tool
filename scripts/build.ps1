@@ -14,32 +14,39 @@ try {
     if ($LASTEXITCODE) { throw 'cargo metadata failed' }
     cargo build --locked --release --target wasm32-unknown-unknown
     if ($LASTEXITCODE) { throw 'WASM build failed' }
-    $package = Join-Path $root 'plugin/y-zipper'
-    $module = Join-Path $package 'y-zipper.wasm'
     $wasm = Join-Path $metadata.target_directory 'wasm32-unknown-unknown/release/yzipper_solidcraft.wasm'
-    wasm-tools component new $wasm -o $module
-    if ($LASTEXITCODE) { throw 'WASM component encoding failed' }
-
-    solidcraft-cli plugin check $package
-    if ($LASTEXITCODE) { throw 'SolidCraft package check failed' }
-    solidcraft-cli plugin test $package --require-cases
-    if ($LASTEXITCODE) { throw 'SolidCraft plugin integration tests failed' }
-
     $dist = Join-Path $root 'dist'
     New-Item -ItemType Directory -Path $dist -Force | Out-Null
-    $manifest = Join-Path $package 'plugin.json'
-    $version = (Get-Content $manifest -Raw | ConvertFrom-Json).version
     $license = Join-Path $root 'LICENSE'
     $notices = Join-Path $root 'THIRD-PARTY-NOTICES.txt'
-    $archive = Join-Path $dist "y-zipper-$version.zip"
-    Compress-Archive -LiteralPath @($manifest, $module, $license, $notices) -DestinationPath $archive -Force
-    solidcraft-cli plugin check $archive
-    if ($LASTEXITCODE) { throw 'SolidCraft archive check failed' }
-    if (!$SkipMcp) {
-        node scripts/verify-mcp.mjs $archive
-        if ($LASTEXITCODE) { throw 'SolidCraft MCP integration tests failed' }
+
+    foreach ($id in @('y-zipper', 'y-zipper-direct')) {
+        $package = Join-Path $root "plugin/$id"
+        $module = Join-Path $package "$id.wasm"
+        wasm-tools component new $wasm -o $module
+        if ($LASTEXITCODE) { throw "WASM component encoding failed for $id" }
+
+        solidcraft-cli plugin check $package
+        if ($LASTEXITCODE) { throw "SolidCraft package check failed for $id" }
+        solidcraft-cli plugin test $package --require-cases
+        if ($LASTEXITCODE) { throw "SolidCraft plugin integration tests failed for $id" }
+
+        $manifest = Join-Path $package 'plugin.json'
+        $version = (Get-Content $manifest -Raw | ConvertFrom-Json).version
+        $archive = Join-Path $dist "$id-$version.zip"
+        Compress-Archive -LiteralPath @($manifest, $module, $license, $notices) -DestinationPath $archive -Force
+        solidcraft-cli plugin check $archive
+        if ($LASTEXITCODE) { throw "SolidCraft archive check failed for $id" }
+        if (!$SkipMcp) {
+            if ($id -eq 'y-zipper-direct') {
+                node scripts/verify-mcp.mjs $archive --direct
+            } else {
+                node scripts/verify-mcp.mjs $archive
+            }
+            if ($LASTEXITCODE) { throw "SolidCraft MCP integration tests failed for $id" }
+        }
+        Write-Output $archive
     }
-    Write-Output $archive
 } finally {
     Pop-Location
 }

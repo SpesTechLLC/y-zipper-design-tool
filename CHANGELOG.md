@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.0 · Direct generation review build
+
+- Added source-free generation of three straight rails with wave teeth, spherical seats, flexible bridges and guide grooves.
+- Added a detachable separator and converger with a three-pin rotary lock.
+- Checked closed rail and slider clearance in SolidCraft, reopened both print 3MFs, and sliced the test parts for the Bambu Lab A1.
+- Added roadmap items for bends, coils, screws and custom sketch paths.
+
 ## v0.2.0 · Review build
 
 - Added a straight tapered slider with three entrances and a double-ended triangular slip-fit connector.

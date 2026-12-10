@@ -1,7 +1,13 @@
 # Roadmap
 
-1. Solve the upstream Grasshopper graph in Rhino 8, measure a reference part and reproduce the tooth, ball/socket, guide and bridge geometry with agreed tolerances.
-2. Print clearance and bridge coupons in the intended orientation. Compare PETG or PLA prototype teeth and TPU bridges. Measure engagement force, separation force, cycling and failure modes before load-bearing use.
-3. Add smooth line/arc chains, then helix, twist and explicit sketch/edge references. Bound frame transport, sampling and self-intersection validation. Add regression cases for high curvature and regenerate from stable references.
-4. Build on the v0.2.0 straight fittings with a detachable slider, positive-retention and branch joints, recursive curved unfolding and staggered cut planes. Validate fit, cycling and axial retention on printed prototypes.
-5. Run the same package suite on Linux and macOS. Publish a stable release after the geometry and physical tests meet the review criteria.
+## TODO · Curved and twisted Y-Zippers
+
+- Add the paper's **bend**, **coil** and **screw** primitives alongside the straight rod. Expose bend radius and angle, coil radius and turns, and screw pitch and twist. Accept joined SolidCraft sketch curves and edges for custom paths.
+- Use arc-length stations and a continuously transported cross-section frame. Apply explicit twist around the path tangent and place each tooth's three seats in the same local frame. Check phase at segment transitions, inner-side spacing in tight bends, and collisions between teeth and the slider.
+- Generate the three printable flat rails from the curved or twisted closed geometry. Preserve the tooth sequence and bridge lengths during unfolding. Verify minimum bend radius and twist rate, and add staggered splits for rails that exceed the print bed.
+
+## Further validation
+
+- Solve the upstream Grasshopper graph in Rhino 8 for a dimension-by-dimension comparison. Print a small rail and slider set on the A1 to measure engagement, retention and repeated operation.
+- Develop and verify the paper's positive-retention and branch joints.
+- Run the same package suite on Linux and macOS.

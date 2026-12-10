@@ -1,6 +1,7 @@
 //! CAD-independent tooth profiles, validation and build-plate layout.
 
 pub mod fittings;
+pub mod straight;
 
 use serde::{Deserialize, Serialize};
 

@@ -1,0 +1,13 @@
+{
+  "entry": "generate-locking-slider",
+  "expect": {
+    "reply": {
+      "result": {
+        "lock_rotation_deg": 8
+      }
+    },
+    "model": {
+      "body_count": 2
+    }
+  }
+}

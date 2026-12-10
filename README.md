@@ -1,12 +1,31 @@
 # Y-Zipper for SolidCraft
 
-**Y-Zipper Original for SolidCraft** generates three straight strips or the two-module slider from the author's MakerWorld 3MF.
+**Y-Zipper Direct for SolidCraft** generates three straight rails and a detachable two-part slider without an input 3MF. It builds the wave teeth, ball-and-socket seats, guide grooves, and rotary lock as native SolidCraft solids, based on the paper and Grasshopper definition. [Paper and figures](https://hcie.csail.mit.edu/research/y-zipper/y-zipper.html) · [Grasshopper analysis](docs/upstream-analysis.md)
 
-**Generating a new design requires jiaji3DP's original 3MF.** The plugin comes in a separate ZIP. Saved `.sc` designs open directly in SolidCraft, and exported 3MFs open in your slicer. [Get the source 3MF](https://makerworld.com/models/2658782#profileId-2940552)
+![Directly generated rails laid flat, the closed triangular rod, and both modules of the locking slider](examples/images/direct-workflow.gif)
 
-![SolidCraft generates three 94.82 mm strips from a 95 mm request, then shows both modules of the original slider](examples/images/original-workflow.gif)
+## Generate directly in SolidCraft
+
+1. Open a successful GitHub Actions run for this branch, download the `y-zipper-review` artifact, and extract `y-zipper-direct-0.4.0.zip`. Install the ZIP in SolidCraft 0.58.0 under **Preferences → Plugins → Install plugin…**. [GitHub Actions builds](https://github.com/SpesTechLLC/y-zipper-design-tool/actions/workflows/plugin.yml?query=branch%3Asolidcraft%2Fupstream-geometry)
+2. Open **Plugins → Generate straight rails**. The default makes three 63.58 mm rails with eight teeth each. Choose `flat` for printing or `closed` to see the assembled rod.
+3. In a new design, run **Generate locking slider** to make the converger and separator in print orientation. **Running clearance** controls the gap at the guides and rotary lock. It defaults to 0.38 mm.
+4. Save each design as `.sc` and export it as 3MF for printing. Separate rail and slider files let you assign different materials in your slicer.
+
+The straight rails use an 8 mm pitch. The slider dimensions were reconstructed from the paper's figures. Printed fit and interchangeability with the author's parts are unverified. Bend, coil, screw, and custom curve generation are on the roadmap. [Roadmap](docs/roadmap.md)
+
+## Build and export test pieces
+
+Use Rust 1.94.1 with the `wasm32-unknown-unknown` target, wasm-tools 1.264.0, PowerShell 7, Node.js, and SolidCraft CLI 0.58.0. Run `pwsh -File scripts/build.ps1` to create `dist/y-zipper-direct-0.4.0.zip`. Export the eight-tooth rails and both slider modules as `.sc` and 3MF with the following command.
+
+```powershell
+node scripts/verify-mcp.mjs dist/y-zipper-direct-0.4.0.zip --direct dist/direct-a1
+```
 
 ## Generate from the author's 3MF
+
+Use **Y-Zipper Original for SolidCraft** with jiaji3DP's original 3MF to generate the geometry released on MakerWorld.
+
+![SolidCraft generates three 94.82 mm strips from a 95 mm request, then shows both modules of the original slider](examples/images/original-workflow.gif)
 
 1. Open a successful GitHub Actions run for this branch, download the `y-zipper-review` artifact and extract `y-zipper-original-0.3.0.zip`. In SolidCraft 0.58.0, install it under **Preferences → Plugins → Install plugin…**. [GitHub Actions builds](https://github.com/SpesTechLLC/y-zipper-design-tool/actions/workflows/plugin.yml?query=branch%3Asolidcraft%2Fupstream-geometry)
 2. Download jiaji3DP's 3MF using the designer's print profile. Open **Plugins → Generate from Original Y-Zipper** and select the 3MF. [MakerWorld designer profile](https://makerworld.com/models/2658782#profileId-2940552)

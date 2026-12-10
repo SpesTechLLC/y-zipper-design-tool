@@ -5,8 +5,10 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 
-const [archiveArg, sampleArg, sampleType] = process.argv.slice(2);
-assert(archiveArg, "Usage: node scripts/verify-mcp.mjs ZIP [sample-output] [--fittings]");
+const [archiveArg, ...options] = process.argv.slice(2);
+const direct = options.includes("--direct");
+const sampleArg = options.find((arg) => !arg.startsWith("--"));
+assert(archiveArg, "Usage: node scripts/verify-mcp.mjs ZIP [sample-output] [--fittings|--direct]");
 const archive = await realpath(archiveArg);
 const scratchRoot = await realpath(process.env.YZIPPER_TEST_TMP || tmpdir());
 const scratch = await mkdtemp(join(scratchRoot, "yzipper-mcp-"));
@@ -77,6 +79,13 @@ async function install() {
   assert(approval && digest, "missing package hashes");
   await command("plugin.install", { path: archive, approval, archive: digest });
   const { tools } = await rpc("tools/list");
+  if (direct) {
+    const entries = tools.filter(({ name }) => name.startsWith("y-zipper-direct."));
+    assert.equal(entries.length, 3);
+    assert.equal(entries.find(({ name }) => name.endsWith(".validate-straight")).plugin.effect, "read");
+    assert.equal(entries.find(({ name }) => name.endsWith(".generate-straight")).inputSchema.properties.bridge_thickness_mm.unit, "mm");
+    return approval;
+  }
   const entries = tools.filter(({ name }) => name.startsWith("y-zipper."));
   assert.equal(entries.length, 12);
   assert.equal(entries.find(({ name }) => name === "y-zipper.generate").inputSchema.properties.length_mm.unit, "mm");
@@ -336,14 +345,113 @@ async function exportFittingSamples() {
   await writeFile(join(samples, "verification.json"), JSON.stringify(summary, null, 2) + "\n", { flag: "wx" });
 }
 
+async function verifyDirect() {
+  const run = (entry, params) => tool(`y-zipper-direct.${entry}`, params);
+  const railSettings = { teeth_per_rail: 8, bridge_thickness_mm: 0.8 };
+  const plan = await run("validate-straight", railSettings);
+  assert.equal(plan.valid, true);
+  assert.equal(plan.length_mm, 63.58);
+  const rails = await run("generate-straight", railSettings);
+  for (const body of rails.measurement.bodies) {
+    assert(body.closed);
+    assert(Math.abs(body.bbox.max[0] - body.bbox.min[0] - plan.length_mm) < 0.01);
+  }
+  await directRoundTrip("straight-rails-8-teeth", 3);
+
+  await command("file.new");
+  await run("validate-straight", { ...railSettings, layout: "closed" });
+  const closed = await run("generate-straight", { ...railSettings, layout: "closed" });
+  await assertClear(closed.bodies, closed.bodies, 3);
+  if (samples) await command("file.save", { path: join(samples, "straight-rails-closed.sc") });
+
+  await command("file.new");
+  const slider = await run("generate-locking-slider", {});
+  await directRoundTrip("locking-slider", 2);
+  // The export uses both flanges as print faces. Undo that print rotation
+  // and put the modules on the assembly axis to test the three locks together.
+  const [lower, upper] = slider.bodies;
+  const transform = (x, z, angle = 0, lift = 0) => {
+    const c = Math.cos(angle * Math.PI / 180);
+    const s = Math.sin(angle * Math.PI / 180);
+    return [[c, s, 0, -c * x - s * 58], [s, -c, 0, -s * x + c * 58], [0, 0, -1, z + lift]];
+  };
+  await command("solid.move", { bodies: [lower], matrix: transform(62, 13), name: "Assembly axis" });
+  for (const [angle, lift] of [[-8, 2], [-8, 0], [-4, 0], [0, 0]]) {
+    await command("solid.move", { bodies: [upper], matrix: transform(175, 16.2, angle, lift), name: "Check bayonet motion" });
+    await assertClear([lower], [upper], 1);
+    await command("edit.undo");
+  }
+  await command("solid.move", { bodies: [upper], matrix: transform(175, 16.2), name: "Locked slider" });
+  if (samples) await command("file.save", { path: join(samples, "locking-slider-assembled.sc") });
+  await verifyDirectPassage(slider.bodies);
+  await command("solid.move", { bodies: [upper], translate: [0, 0, 0.8], name: "Check captured head" });
+  assert.equal((await command("inspect.interference", { bodies: [lower], against: [upper] })).count, 1);
+
+  console.log("Direct MCP passed: flat and closed rails, bayonet insertion/rotation/retention, three rail passages and SC/3MF round trips.");
+}
+
+async function directRoundTrip(name, count) {
+  const original = await command("inspect.measure");
+  assert.equal(original.body_count, count);
+  for (const { closed, bbox } of original.bodies) {
+    assert(closed);
+    assert(bbox.min.every((value) => value >= -1e-6));
+    assert(bbox.max.every((value) => value <= 256 + 1e-6));
+  }
+  const root = samples || scratch;
+  const design = join(root, name + ".sc");
+  const print = join(root, name + ".3mf");
+  await command("file.save", { path: design });
+  await command("file.export", { path: print, objects: "body" });
+  await command("file.new");
+  await command("file.insert_mesh", { path: print });
+  const roundtrip = await command("inspect.measure");
+  assert.equal(roundtrip.body_count, count);
+  for (const { closed } of roundtrip.bodies) assert(closed);
+  await command("doc.open", { path: design });
+  assert.equal((await command("inspect.measure")).body_count, count);
+}
+
+async function verifyDirectPassage(modules) {
+  const gauges = [];
+  for (let face = 0; face < 3; face++) {
+    const angle = face * 2 * Math.PI / 3;
+    const body = `Strip sweep gauge ${face + 1}`;
+    const sections = [];
+    for (const z of [0, 16.2]) {
+      const r = 8.1 + 0.82 * z;
+      const u = 11.98;
+      const points = [
+        [r - 4.8, -u], [r, -u], [r, -2.2], [r - 0.72, -2.2],
+        [r - 0.72, 2.2], [r, 2.2], [r, u], [r - 4.8, u],
+      ].map(([d, v]) => [d * Math.cos(angle) - v * Math.sin(angle), d * Math.sin(angle) + v * Math.cos(angle)]);
+      const plane = { origin: [0, 0, z], x_dir: [1, 0, 0], y_dir: [0, 1, 0] };
+      const { sketch } = await command("sketch.create", { plane, name: `${body} profile at ${z} mm` });
+      await command("sketch.line", { points, closed: true, infer: false });
+      await command("sketch.finish");
+      sections.push({ sketch });
+    }
+    await command("solid.loft", { sections, operation: "new", body_name: body, name: body });
+    gauges.push(body);
+  }
+  const check = await command("inspect.interference", { bodies: gauges, against: modules });
+  assert.equal(check.pairs_candidate, 6, JSON.stringify(check));
+  assert.equal(check.pairs_cleared, 6, JSON.stringify(check));
+  assert.equal(check.count, 0, JSON.stringify(check));
+}
+
 try {
   const approval = await install();
-  await lifecycle(approval);
-  await additionalRollback();
-  await verifyFittings();
-  if (samples) {
-    if (sampleType === "--fittings") await exportFittingSamples();
-    else await exportSamples();
+  if (direct) {
+    await verifyDirect();
+  } else {
+    await lifecycle(approval);
+    await additionalRollback();
+    await verifyFittings();
+    if (samples) {
+      if (options.includes("--fittings")) await exportFittingSamples();
+      else await exportSamples();
+    }
   }
 } finally {
   child.stdin.end();

@@ -27,3 +27,4 @@ ehthumbs.db
 /dist/
 /plugin/y-zipper/*.wasm
 /plugin/y-zipper-original/*.wasm
+/plugin/y-zipper-direct/*.wasm

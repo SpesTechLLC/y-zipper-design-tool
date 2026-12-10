@@ -1,0 +1,138 @@
+{
+  "id": "y-zipper-direct",
+  "name": "Y-Zipper Direct for SolidCraft",
+  "version": "0.4.0",
+  "description": "Generate straight Y-Zipper rails and a two-part locking slider as native SolidCraft solids.",
+  "capabilities": [
+    "commands@0.2",
+    "design@0.1",
+    "storage@0.1"
+  ],
+  "runtime": {
+    "module": "y-zipper-direct.wasm",
+    "data_format": 1,
+    "limits": {
+      "fuel": 1000000000,
+      "memory_mib": 64,
+      "deadline_ms": 5000,
+      "host_calls": 256
+    },
+    "commands": [
+      "inspect.measure",
+      "document.inspect",
+      "sketch.create",
+      "sketch.line",
+      "sketch.spline.control_point",
+      "sketch.constraint.fix",
+      "sketch.finish",
+      "solid.box",
+      "solid.extrude",
+      "solid.fillet",
+      "solid.sphere",
+      "solid.pattern.rectangular",
+      "solid.pattern.circular",
+      "solid.combine",
+      "solid.loft",
+      "solid.cylinder"
+    ],
+    "entries": [
+      {
+        "name": "validate-straight",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Validate straight rails",
+          "description": "Check the straight rail dimensions.",
+          "properties": {
+            "teeth_per_rail": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 24,
+              "default": 8,
+              "title": "Teeth per rail"
+            },
+            "bridge_thickness_mm": {
+              "type": "number",
+              "unit": "mm",
+              "minimum": 0.4,
+              "maximum": 2,
+              "default": 0.8,
+              "title": "Flexible bridge thickness"
+            },
+            "layout": {
+              "type": "string",
+              "enum": [
+                "flat",
+                "closed"
+              ],
+              "default": "flat",
+              "title": "Layout",
+              "description": "Flat puts all three rails on the print bed. Closed shows the assembled rod."
+            }
+          },
+          "additionalProperties": false,
+          "x-solidcraft-field-order": "declared"
+        }
+      },
+      {
+        "name": "generate-straight",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Generate straight rails",
+          "description": "Generate the three matching rails.",
+          "properties": {
+            "teeth_per_rail": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 24,
+              "default": 8,
+              "title": "Teeth per rail"
+            },
+            "bridge_thickness_mm": {
+              "type": "number",
+              "unit": "mm",
+              "minimum": 0.4,
+              "maximum": 2,
+              "default": 0.8,
+              "title": "Flexible bridge thickness"
+            },
+            "layout": {
+              "type": "string",
+              "enum": [
+                "flat",
+                "closed"
+              ],
+              "default": "flat",
+              "title": "Layout",
+              "description": "Flat puts all three rails on the print bed. Closed shows the assembled rod."
+            }
+          },
+          "additionalProperties": false,
+          "x-solidcraft-field-order": "declared"
+        }
+      },
+      {
+        "name": "generate-locking-slider",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Generate locking slider",
+          "description": "Generate the separator and converger in print orientation.",
+          "properties": {
+            "running_clearance_mm": {
+              "type": "number",
+              "unit": "mm",
+              "minimum": 0.25,
+              "maximum": 0.6,
+              "default": 0.38,
+              "title": "Running clearance"
+            }
+          },
+          "additionalProperties": false,
+          "x-solidcraft-field-order": "declared"
+        }
+      }
+    ]
+  }
+}
