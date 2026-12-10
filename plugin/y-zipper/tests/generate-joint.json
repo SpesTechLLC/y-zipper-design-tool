@@ -1,0 +1,18 @@
+{
+  "entry": "generate-joint",
+  "expect": {
+    "reply": {
+      "result": {
+        "fitting": {
+          "id": "YZ-F001",
+          "plan": {
+            "kind": "joint"
+          }
+        }
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

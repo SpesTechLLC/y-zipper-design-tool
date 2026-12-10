@@ -33,3 +33,11 @@ Use a new output folder for each run. `verification.json` contains generation in
 ## Open validation
 
 There was no Rhino solver comparison or physical printing. The GH file and embedded scripts were examined with GH_IO and compared with the public paper. Arc unfolding, strain and fatigue, a working guide/slider and cut-end connectors remain experimental work. Mesh reimport checks file readability and bounds. Mechanical fit and the slicer's toolpaths require a physical coupon test.
+
+## v0.2.0 fittings
+
+The Windows SolidCraft 0.58.0 run passed 9 Rust tests and 19 plugin cases with no skips. The package and its ZIP passed plugin check. The native MCP test discovered 12 tools and opened an actual v0.1.0 design. It verified the upgrade to storage format 2 on edit, persistence of both fitting records, safe removal, and Undo.
+
+For the slider, the test lofted a conservative full-depth strip envelope through each of the three passages and checked all three against the actual guide solid. The joint was oriented along the zipper axis and tested against two native 32 mm assembled rods, with three strips on each side. No volumetric intersections or unchecked pairs were reported for either fitting.
+
+The fitting examples reloaded as four STEP designs and six STL/3MF files. The print kits fit within 256 × 256 × 256 mm. The 3MF bytes were identical before and after the storage-format-only rebuild. Bambu Studio 2.9.1 sliced both 3MF plates using its A1 0.4 mm, 0.20 mm Standard and Generic PLA profiles, with supports disabled and no slicer warnings. The slider kit was estimated at 87 min 53 s and 30.0 g. The joint kit was estimated at 56 min 4 s and 10.3 g. No physical printing, cycle testing or axial load testing was performed.

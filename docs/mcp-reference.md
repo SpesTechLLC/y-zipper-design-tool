@@ -1,18 +1,21 @@
 # MCP reference
 
-All nine entries are namespaced under `y-zipper`. The server supplies input schemas on every `tools/list`. `plugin.tools({name})` also supplies the installed package’s approval hash when needed.
+All twelve entries are namespaced under `y-zipper`. The server supplies input schemas on every `tools/list`. `plugin.tools({name})` also supplies the installed package’s approval hash when needed.
 
 | Entry | Effect | Input and output |
 | --- | --- | --- |
 | `describe` | Read | `{}` → version, units, paths, modes, limits and defaults |
 | `validate` | Read | Design fields → resolved plan, warnings and accepted settings |
 | `generate` | Edit | Design fields → stable ID, body names, plate groups, measurements, zipped interference count |
-| `inspect` | Read | `{model_id}` → stored design, measurements, current edit token |
+| `inspect` | Read | `{model_id}` → stored strip or fitting record, measurements, current edit token |
 | `regenerate` | Edit | `{model_id, ...changedFields}` → replacement geometry with the same ID |
 | `list-presets` | Read | `{}` → example designs and coupon kinds |
 | `generate-test-piece` | Edit | `{kind}` where kind is `fit`, `clearance` or `bridge` → variants and body groups |
-| `list-models` | Read | `{}` → recorded models in the current design |
-| `remove` | Edit | `{model_id}` → removed ID after removing its own features |
+| `list-models` | Read | `{}` → recorded strip models and fittings in the current design |
+| `remove` | Edit | `{model_id}` → removed model or fitting ID after removing its own features |
+| `validate-fitting` | Read | `{kind: "slider" \| "joint", ...settings}` → resolved fitting and reference section |
+| `generate-slider` | Edit | Straight reference `model_id` or `width_mm` and `tooth_depth_mm`, plus guide settings → `YZ-F...` ID, body and measurement |
+| `generate-joint` | Edit | Straight reference `model_id` or explicit section fields, plus insertion and clearance → `YZ-F...` ID, body and measurement |
 
 [Design JSON Schema](../schemas/design.schema.json) · [Sample requests and response](../examples/mcp-examples.json)
 

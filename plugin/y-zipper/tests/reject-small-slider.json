@@ -1,0 +1,10 @@
+{
+  "entry": "generate-slider",
+  "params": {
+    "mouth_spread_mm": 3
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "mouth_spread_mm"
+  }
+}

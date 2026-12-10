@@ -1,8 +1,8 @@
 {
   "id": "y-zipper",
   "name": "Y-Zipper for SolidCraft",
-  "version": "0.1.0",
-  "description": "Generate three-sided experimental zipper strips and fit coupons as native solids.",
+  "version": "0.2.0",
+  "description": "Generate three-sided zipper strips, fit coupons, tapered sliders and straight slip-fit joints as native solids.",
   "capabilities": [
     "commands@0.2",
     "storage@0.1",
@@ -13,7 +13,7 @@
   },
   "runtime": {
     "module": "y-zipper.wasm",
-    "data_format": 1,
+    "data_format": 2,
     "limits": {
       "fuel": 1000000000,
       "memory_mib": 64,
@@ -35,7 +35,8 @@
       "timeline.delete",
       "solid.revolve",
       "solid.pattern.circular",
-      "solid.combine"
+      "solid.combine",
+      "solid.loft"
     ],
     "entries": [
       {
@@ -245,6 +246,71 @@
           "description": "Remove a stored model and its own CAD features as one undoable operation.",
           "title": "Remove Model"
         }
+      },
+      {
+        "name": "validate-fitting",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "title": "Validate Fitting",
+          "description": "Check straight fitting dimensions and clearances.",
+          "properties": {
+            "kind": {"$ref": "#/$defs/fitting_kind"},
+            "model_id": {"$ref": "#/$defs/fitting_source"},
+            "width_mm": {"$ref": "#/$defs/fitting_width"},
+            "tooth_depth_mm": {"$ref": "#/$defs/fitting_depth"},
+            "fit_clearance_mm": {"$ref": "#/$defs/fit_clearance"},
+            "guide_length_mm": {"$ref": "#/$defs/guide_length", "x-solidcraft-visible-when": {"field": "kind", "eq": "slider"}},
+            "mouth_spread_mm": {"$ref": "#/$defs/mouth_spread", "x-solidcraft-visible-when": {"field": "kind", "eq": "slider"}},
+            "wall_thickness_mm": {"$ref": "#/$defs/slider_wall", "x-solidcraft-visible-when": {"field": "kind", "eq": "slider"}},
+            "insertion_mm": {"$ref": "#/$defs/joint_insertion", "x-solidcraft-visible-when": {"field": "kind", "eq": "joint"}}
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "x-solidcraft-field-order": "declared"
+        }
+      },
+      {
+        "name": "generate-slider",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Generate Slider",
+          "description": "Build a tapered guide with three entry passages and an inner separator.",
+          "properties": {
+            "model_id": {"$ref": "#/$defs/fitting_source"},
+            "width_mm": {"$ref": "#/$defs/fitting_width"},
+            "tooth_depth_mm": {"$ref": "#/$defs/fitting_depth"},
+            "fit_clearance_mm": {"$ref": "#/$defs/fit_clearance", "default": 0.35},
+            "guide_length_mm": {"$ref": "#/$defs/guide_length"},
+            "mouth_spread_mm": {"$ref": "#/$defs/mouth_spread"},
+            "wall_thickness_mm": {"$ref": "#/$defs/slider_wall"}
+          },
+          "additionalProperties": false,
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-preview": false
+        }
+      },
+      {
+        "name": "generate-joint",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Generate Joint",
+          "description": "Build a straight slip-fit connector with two triangular spigots and an insertion stop.",
+          "properties": {
+            "model_id": {"$ref": "#/$defs/fitting_source"},
+            "width_mm": {"$ref": "#/$defs/fitting_width"},
+            "tooth_depth_mm": {"$ref": "#/$defs/fitting_depth"},
+            "fit_clearance_mm": {"$ref": "#/$defs/fit_clearance", "default": 0.25},
+            "insertion_mm": {"$ref": "#/$defs/joint_insertion"}
+          },
+          "additionalProperties": false,
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-preview": false
+        }
       }
     ]
   },
@@ -442,6 +508,81 @@
       "description": "ID returned by generate or list_models in this design.",
       "minLength": 1,
       "maxLength": 20
+    },
+    "fitting_kind": {
+      "type": "string",
+      "title": "Fitting",
+      "enum": [
+        "slider",
+        "joint"
+      ],
+      "default": "slider"
+    },
+    "fitting_source": {
+      "type": "string",
+      "title": "Reference model ID",
+      "description": "Optional straight Y-Zipper ID. Leave width and tooth depth blank to use its dimensions.",
+      "maxLength": 20
+    },
+    "fitting_width": {
+      "type": "number",
+      "unit": "mm",
+      "title": "Reference section side",
+      "description": "Outer strip width. Defaults to 22 mm without a model ID.",
+      "minimum": 8,
+      "maximum": 100
+    },
+    "fitting_depth": {
+      "type": "number",
+      "unit": "mm",
+      "title": "Reference tooth depth",
+      "description": "Tooth depth. Defaults to 2 mm without a model ID.",
+      "minimum": 0.8,
+      "maximum": 10
+    },
+    "fit_clearance": {
+      "type": "number",
+      "unit": "mm",
+      "title": "Fit clearance",
+      "description": "Per-side clearance. Slider default 0.35 mm. Joint default 0.25 mm.",
+      "minimum": 0.15,
+      "maximum": 1
+    },
+    "guide_length": {
+      "type": "number",
+      "unit": "mm",
+      "title": "Guide length",
+      "description": "Distance from inlet to throat.",
+      "minimum": 18,
+      "maximum": 120,
+      "default": 36
+    },
+    "mouth_spread": {
+      "type": "number",
+      "unit": "mm",
+      "title": "Mouth spread",
+      "description": "Radial separation per strip at the inlet.",
+      "minimum": 3,
+      "maximum": 22,
+      "default": 6.5
+    },
+    "slider_wall": {
+      "type": "number",
+      "unit": "mm",
+      "title": "Outer wall thickness",
+      "description": "Minimum shell wall thickness.",
+      "minimum": 1.6,
+      "maximum": 8,
+      "default": 2.4
+    },
+    "joint_insertion": {
+      "type": "number",
+      "unit": "mm",
+      "title": "Insertion per end",
+      "description": "Depth of each plug at the shoulder.",
+      "minimum": 6,
+      "maximum": 60,
+      "default": 14
     }
   }
 }

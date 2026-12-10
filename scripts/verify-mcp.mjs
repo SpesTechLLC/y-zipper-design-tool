@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdtemp, mkdir, realpath, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdtemp, mkdir, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 
-const [archiveArg, sampleArg] = process.argv.slice(2);
-assert(archiveArg, "Usage: node scripts/verify-mcp.mjs ZIP [sample-output]");
+const [archiveArg, sampleArg, sampleType] = process.argv.slice(2);
+assert(archiveArg, "Usage: node scripts/verify-mcp.mjs ZIP [sample-output] [--fittings]");
 const archive = await realpath(archiveArg);
 const scratchRoot = await realpath(process.env.YZIPPER_TEST_TMP || tmpdir());
 const scratch = await mkdtemp(join(scratchRoot, "yzipper-mcp-"));
@@ -70,7 +70,7 @@ const native = join(scratch, "persistence.sc");
 async function install() {
   await rpc("initialize", {
     protocolVersion: "2025-06-18", capabilities: {},
-    clientInfo: { name: "yzipper-integration", version: "0.1.0" },
+    clientInfo: { name: "yzipper-integration", version: "0.2.0" },
   });
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
   const { approval, archive: digest } = await command("plugin.install", { path: archive, dry_run: true });
@@ -78,14 +78,14 @@ async function install() {
   await command("plugin.install", { path: archive, approval, archive: digest });
   const { tools } = await rpc("tools/list");
   const entries = tools.filter(({ name }) => name.startsWith("y-zipper."));
-  assert.equal(entries.length, 9);
+  assert.equal(entries.length, 12);
   assert.equal(entries.find(({ name }) => name === "y-zipper.generate").inputSchema.properties.length_mm.unit, "mm");
   assert.equal(entries.find(({ name }) => name === "y-zipper.validate").plugin.effect, "read");
   return approval;
 }
 
 async function lifecycle(approval) {
-  assert.equal((await zipper("describe")).version, "0.1.0");
+  assert.equal((await zipper("describe")).version, "0.2.0");
   assert.equal((await zipper("validate", { length_mm: 300, width_mm: 30 })).plan.tooth_count, 37);
   assert.equal((await command("inspect.measure")).body_count, 0);
   await command("solid.box", { name: "Unrelated feature", body_name: "Unrelated", corner: [-30, 0, 0], length: 8, width: 4, height: 2 });
@@ -205,11 +205,146 @@ async function additionalRollback() {
   console.log("Additional MCP passed: arc regeneration and rollback after attempted deletion of a dependent feature.");
 }
 
+async function verifyFittings() {
+  const legacy = join(scratch, "legacy.sc");
+  await copyFile(new URL("../examples/models/straight-100.sc", import.meta.url), legacy);
+  await command("doc.open", { path: legacy });
+  const registry = await zipper("list-models");
+  assert.equal(registry.models[0].plugin_version, "0.1.0");
+  assert.equal(registry.models[0].id, modelId);
+  assert.deepEqual(registry.fittings, []);
+  assert.equal((await command("storage.get", { plugin: "y-zipper" })).format, 1);
+
+  const validation = await zipper("validate-fitting", { kind: "slider", model_id: modelId });
+  assert.equal(validation.plan.section.width_mm, 22);
+  assert.equal((await command("inspect.measure")).body_count, 3);
+  await zipper("generate-joint", { model_id: modelId, width_mm: 25 }, /leave section dimensions blank/i);
+  const slider = await zipper("generate-slider", { model_id: modelId });
+  const joint = await zipper("generate-joint", { model_id: modelId });
+  assert.equal(slider.measurement.bodies[0].closed, true);
+  assert.equal(joint.measurement.bodies[0].closed, true);
+  assert.equal(slider.fitting.id, "YZ-F001");
+  assert.equal(joint.fitting.id, "YZ-F002");
+  assert.equal((await zipper("inspect", { model_id: slider.fitting.id })).fitting.source_model_id, modelId);
+  assert.equal((await command("inspect.measure")).body_count, 5);
+
+  const persisted = join(scratch, "fittings.sc");
+  await command("file.save", { path: persisted });
+  await command("doc.open", { path: persisted });
+  assert.equal((await zipper("list-models")).fittings.length, 2);
+  assert.equal((await command("storage.get", { plugin: "y-zipper" })).format, 2);
+  await zipper("remove", { model_id: joint.fitting.id });
+  assert.equal((await command("inspect.measure")).body_count, 4);
+  await command("edit.undo");
+  assert.equal((await command("inspect.measure")).body_count, 5);
+
+  await verifySliderPassage(slider.fitting);
+  await command("file.new");
+  const newJoint = await zipper("generate-joint");
+  await verifyJointInRods(newJoint.fitting);
+  console.log("Fitting MCP passed: v0.1.0 compatibility, full-length slider clearance, joint in two rods, save/reopen and Undo.");
+}
+
+async function verifySliderPassage(fitting) {
+  const gauges = [];
+  const length = fitting.plan.settings.guide_length_mm;
+  for (const [i, profiles] of fitting.plan.strip_envelopes_xy_mm.entries()) {
+    const body = `Passage gauge ${i + 1}`;
+    gauges.push(body);
+    const sections = [];
+    for (const [end, points] of profiles.entries()) {
+      const [x, y] = fitting.print_origin_mm;
+      const plane = { origin: [x, y, end * length], x_dir: [1, 0, 0], y_dir: [0, 1, 0] };
+      const sketch = (await command("sketch.create", { name: `${body} end ${end}`, plane })).sketch;
+      await command("sketch.line", { points, closed: true, infer: false });
+      await command("sketch.finish");
+      sections.push({ sketch });
+    }
+    await command("solid.loft", { sections, operation: "new", name: body, body_name: body });
+  }
+  const measured = await command("inspect.measure", { bodies: gauges });
+  assert.equal(measured.body_count, 3);
+  assert(measured.bodies.every(({ closed }) => closed));
+  await assertClear(gauges, [fitting.body], 3);
+}
+
+async function verifyJointInRods(fitting) {
+  const [cx, cy] = fitting.print_origin_mm;
+  await command("solid.move", {
+    bodies: [fitting.body], matrix: [[0, 0, 1, 0], [1, 0, 0, -cx], [0, 1, 0, -cy]],
+    name: "Orient joint along the zipper axis",
+  });
+  const [left, right] = fitting.plan.seat_interval_mm;
+  const rods = [];
+  for (const x of [left - 32, right]) {
+    const response = await zipper("generate", { length_mm: 32, origin_x_mm: x });
+    rods.push(...response.model.strips.map(({ body }) => body));
+  }
+  await assertClear(rods, [fitting.body], 6);
+}
+
+async function assertClear(bodies, against, expected) {
+  const check = await command("inspect.interference", { bodies, against });
+  assert.equal(check.checked, expected, JSON.stringify(check));
+  assert.equal(check.count, 0, JSON.stringify(check));
+  assert.equal(check.pairs_not_checked ?? 0, 0);
+  assert.equal(check.unchecked?.length ?? 0, 0);
+}
+
+async function exportFittingSamples() {
+  const summary = {};
+  for (const name of ["slider", "joint", "slider-kit-a1", "joint-kit-a1"]) {
+    await command("file.new");
+    const start = performance.now();
+    const slider = name.startsWith("slider");
+    const kit = name.endsWith("-a1");
+    let source = {};
+    const entries = [];
+    if (kit) {
+      const stripInput = slider ? { mode: "flat", length_mm: 120 } : { mode: "flat", length_mm: 32 };
+      const first = await zipper("generate", stripInput);
+      entries.push({ entry: "generate", input: stripInput });
+      source = { model_id: first.model.id };
+      if (!slider) {
+        const second = await zipper("generate", stripInput);
+        await command("solid.move", {
+          bodies: second.model.strips.map(({ body }) => body),
+          translate: [0, 84, 0], name: "Layout second set of strips",
+        });
+        entries.push({ entry: "generate", input: stripInput, layout_translation_mm: [0, 84, 0] });
+      }
+    }
+    const entry = slider ? "generate-slider" : "generate-joint";
+    const result = await zipper(entry, source);
+    entries.push({ entry, input: source });
+    const measurement = await command("inspect.measure");
+    const expected = kit ? (slider ? 4 : 7) : 1;
+    assert.equal(measurement.body_count, expected);
+    for (const { closed, bbox } of measurement.bodies) {
+      assert(closed);
+      assert(bbox.min.every((value) => value >= -1e-6));
+      assert(bbox.max.every((value) => value <= 256 + 1e-6));
+    }
+    summary[name] = { inputs: entries, elapsed_ms: Math.round(performance.now() - start),
+      response: { ...result, measurement } };
+    await command("file.save", { path: join(samples, name + ".sc") });
+    await command("file.export", { path: join(samples, name + ".step") });
+    await command("file.export", { path: join(samples, name + ".3mf"), objects: "body" });
+    if (!kit) await command("file.export", { path: join(samples, name + ".stl") });
+    console.log(`${name}: ${expected} closed solids in A1 build volume`);
+  }
+  await writeFile(join(samples, "verification.json"), JSON.stringify(summary, null, 2) + "\n", { flag: "wx" });
+}
+
 try {
   const approval = await install();
   await lifecycle(approval);
   await additionalRollback();
-  if (samples) await exportSamples();
+  await verifyFittings();
+  if (samples) {
+    if (sampleType === "--fittings") await exportFittingSamples();
+    else await exportSamples();
+  }
 } finally {
   child.stdin.end();
   const watchdog = setTimeout(() => child.kill(), 3000);
