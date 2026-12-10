@@ -1,0 +1,55 @@
+name: Build and validate plugin
+on:
+  push:
+    branches: [main, "solidcraft/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Rust targets and component tooling
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.94.1 --profile minimal --component rustfmt --target wasm32-unknown-unknown
+          rustup override set 1.94.1
+          cargo install wasm-tools --version 1.264.0 --locked
+      - name: Fetch matching SolidCraft CLI
+        shell: pwsh
+        run: |
+          $version = '0.58.0'
+          $asset = "solidcraft-cli-$version-windows-x64.zip"
+          $url = "https://github.com/tangency-labs/solidcraft/releases/download/v$version"
+          $zip = Join-Path $env:RUNNER_TEMP $asset
+          $sums = Join-Path $env:RUNNER_TEMP 'solidcraft-sha256.txt'
+          Invoke-WebRequest "$url/$asset" -OutFile $zip
+          Invoke-WebRequest "$url/SHA256SUMS.txt" -OutFile $sums
+          $expected = Get-Content $sums | ForEach-Object {
+            if ($_ -match ("^([a-f0-9]{64})\s+\*?" + [regex]::Escape($asset) + "$")) { $matches[1] }
+          }
+          if (!$expected -or (Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) {
+            throw 'SolidCraft CLI archive hash mismatch'
+          }
+          $tools = Join-Path $env:RUNNER_TEMP 'solidcraft-cli'
+          Expand-Archive -LiteralPath $zip -DestinationPath $tools
+          $bin = (Get-ChildItem $tools -Recurse -Filter 'solidcraft-cli.exe' | Select-Object -First 1).DirectoryName
+          if (!$bin) { throw 'SolidCraft CLI executable missing' }
+          Add-Content $env:GITHUB_PATH $bin
+      - name: Build, check and test actual package and MCP
+        shell: pwsh
+        run: ./scripts/build.ps1
+      - name: Upload review package
+        uses: actions/upload-artifact@v4
+        with:
+          name: y-zipper-review
+          path: dist/y-zipper-*.zip
+          if-no-files-found: error

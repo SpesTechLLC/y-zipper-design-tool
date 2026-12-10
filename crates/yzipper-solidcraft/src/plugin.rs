@@ -8,7 +8,7 @@ use yzipper_core::{
 
 wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 use craft::plugin::types::{FieldFailure, PluginError};
-use craft::plugin::{commands, control};
+use craft::plugin::{commands, control, design_state};
 use exports::craft::plugin::entry::Guest;
 
 const MAX_MODELS: usize = 32;
@@ -108,7 +108,7 @@ impl Guest for Plugin {
 fn invalid(field: &str, reason: impl ToString) -> PluginError {
     PluginError::InvalidInput(FieldFailure {
         field: field.into(),
-        reason: reason.to_string(),
+        reason: format!("{field}: {}", reason.to_string()),
     })
 }
 
@@ -267,7 +267,9 @@ fn remove_geometry(model: &Model) -> Result<(), PluginError> {
 fn inspect(model: &Model) -> Result<Value, PluginError> {
     let bodies: Vec<_> = model.strips.iter().map(|s| &s.body).collect();
     let measurements = host("inspect.measure", json!({"bodies": bodies}))?;
-    Ok(json!({"model": model, "measurement": measurements}))
+    Ok(
+        json!({"model": model, "measurement": measurements, "design_token": decode::<Value>("design_token", &design_state::get_token()?)?}),
+    )
 }
 
 fn build_model(

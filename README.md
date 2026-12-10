@@ -1,25 +1,25 @@
-# Y-Zipper Design Tool
+# Y-Zipper for SolidCraft
 
-A Grasshopper definition for Rhino 8 that generates Y-Zipper models from user-drawn curves.
+Design three-sided zipper strips in SolidCraft 0.58.0. The same Rust/WASM plugin runs from the Model ribbon, the CLI and SolidCraft’s native MCP server.
 
-## Overview
+![100 mm assembled Y-Zipper, rendered from its SolidCraft model](examples/images/straight-100.png)
 
-Y-Zipper Design Tool takes a single input curve and produces a Y-Zipper model in Rhino. The resulting geometry can be exported from Rhino as STL or 3MF for fabrication workflows, or as STEP for CAD exchange.
+## Install and make a model
 
-## Requirements
+1. Get `y-zipper-0.1.0.zip` from the review materials. In SolidCraft, open **Preferences → Plugins → Install plugin…** and select the ZIP.
+2. Open a new design. In **Model → Plugins**, choose **Generate Y-Zipper**. The default is a 100 mm straight assembly. Select `flat` for a straight, laid-out set or `arc` for a curved assembled model. **Validate Design** returns the resolved pitch, tooth count and plate layout.
+3. Save as `.sc` to keep the model ID and settings. Use **Regenerate Model** with that ID to change dimensions. Use SolidCraft’s **Export** command for STEP, STL or 3MF.
 
-- **Rhino 8**
-- **Grasshopper** (bundled with Rhino 8)
-- **HumanUI** — required for the current interface. Install it via Rhino's Package Manager. Its macOS compatibility for this workflow is unverified, so Windows is the safer environment.
+For the first print, use **Generate Fit Coupons → fit**. See the [user guide](docs/user-guide.md) for the starting settings and export workflow. The v0.1.0 tooth profile is experimental. CAD tests cover geometry and interferences. Fit, stiffness and durability still need physical tests.
 
-## Getting Started
+## Use with Codex or another MCP client
 
-1. Open **Rhino 8**.
-2. Open `Y-zippers.gh` in Grasshopper.
-3. Draw a curve in the Rhino viewport.
-4. Reference the curve into the Grasshopper input.
-5. The definition generates the Y-Zipper geometry — export via **File → Export Selected** as STL or 3MF for fabrication workflows, or STEP for CAD exchange.
+Connect to SolidCraft’s native MCP server and look for `y-zipper.generate` and `y-zipper.validate`. A starting prompt is “Validate a 300 mm straight Y-Zipper with a 30 mm section, generate the zipped model and report its ID and measured bodies.” See the [AI workflow](docs/ai-usage.md), [MCP reference](docs/mcp-reference.md) and [more prompts](examples/prompts.md).
 
-## License
+## Build and review
 
-This project is licensed under the [MIT License](LICENSE).
+Use Rust 1.94.1, the `wasm32-unknown-unknown` target, wasm-tools 1.264.0, PowerShell 7, Node.js 22+, and SolidCraft CLI 0.58.0. Run `pwsh -File scripts/build.ps1`. The script tests the workspace, builds the component, checks and tests the plugin on SolidCraft, packages it, and runs the MCP lifecycle. For reproducible sample models and measurements, see [validation](docs/validation.md).
+
+The original Grasshopper definition, images and MIT license are kept in the repository. The [upstream analysis](docs/upstream-analysis.md) records the inspected GH objects and the changes in this implementation. For the original Rhino workflow, draw a curve in Rhino 8, reference it through `Y-zippers.gh` in Grasshopper, with HumanUI installed, and export the result from Rhino.
+
+[日本語](README.ja.md) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [License notes](docs/license-notes.md)
