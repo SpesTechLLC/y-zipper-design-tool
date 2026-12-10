@@ -1,0 +1,133 @@
+{
+  "step": {
+    "straight-100": {
+      "bodies": 3,
+      "volume_mm3": 10266.197897398042,
+      "closed": true
+    },
+    "straight-300": {
+      "bodies": 3,
+      "volume_mm3": 44779.75582759234,
+      "closed": true
+    },
+    "arc-150-r90": {
+      "bodies": 3,
+      "volume_mm3": 25008.17698110741,
+      "closed": true
+    },
+    "arc-right": {
+      "bodies": 3,
+      "volume_mm3": 5857.524933699775,
+      "closed": true
+    },
+    "fit-coupon": {
+      "bodies": 3,
+      "volume_mm3": 3280.5328287878224,
+      "closed": true
+    },
+    "clearance-coupons": {
+      "bodies": 12,
+      "volume_mm3": 13190.922142230946,
+      "closed": true
+    },
+    "bridge-coupons": {
+      "bodies": 9,
+      "volume_mm3": 9841.598486363464,
+      "closed": true
+    },
+    "split-420": {
+      "bodies": 6,
+      "volume_mm3": 43071.52618527626,
+      "closed": true
+    }
+  },
+  "mesh": {
+    "straight-100.stl": {
+      "imported_meshes": 1,
+      "triangles": 24654,
+      "manifold_edges": 36981,
+      "weld_mm": 0.0001
+    },
+    "straight-300.stl": {
+      "imported_meshes": 1,
+      "triangles": 77230,
+      "manifold_edges": 115845,
+      "weld_mm": 0.0001
+    },
+    "arc-150-r90.stl": {
+      "imported_meshes": 1,
+      "triangles": 50192,
+      "manifold_edges": 75288,
+      "weld_mm": 0.0001
+    },
+    "arc-right.stl": {
+      "imported_meshes": 1,
+      "triangles": 17778,
+      "manifold_edges": 26667,
+      "weld_mm": 0.0001
+    },
+    "fit-coupon.stl": {
+      "imported_meshes": 1,
+      "triangles": 10896,
+      "manifold_edges": 16344,
+      "weld_mm": 0.0001
+    },
+    "fit-coupon.3mf": {
+      "imported_meshes": 3
+    },
+    "clearance-coupons-1-1.stl": {
+      "imported_meshes": 1,
+      "triangles": 10982,
+      "manifold_edges": 16473,
+      "weld_mm": 0.0001
+    },
+    "clearance-coupons-2-1.stl": {
+      "imported_meshes": 1,
+      "triangles": 10758,
+      "manifold_edges": 16137,
+      "weld_mm": 0.0001
+    },
+    "clearance-coupons-3-1.stl": {
+      "imported_meshes": 1,
+      "triangles": 10896,
+      "manifold_edges": 16344,
+      "weld_mm": 0.0001
+    },
+    "clearance-coupons-4-1.stl": {
+      "imported_meshes": 1,
+      "triangles": 5940,
+      "manifold_edges": 8910,
+      "weld_mm": 0.0001
+    },
+    "bridge-coupons-1-1.stl": {
+      "imported_meshes": 1,
+      "triangles": 9768,
+      "manifold_edges": 14652,
+      "weld_mm": 0.0001
+    },
+    "bridge-coupons-2-1.stl": {
+      "imported_meshes": 1,
+      "triangles": 10896,
+      "manifold_edges": 16344,
+      "weld_mm": 0.0001
+    },
+    "bridge-coupons-3-1.stl": {
+      "imported_meshes": 1,
+      "triangles": 10506,
+      "manifold_edges": 15759,
+      "weld_mm": 0.0001
+    },
+    "split-420-1-1.stl": {
+      "imported_meshes": 1,
+      "triangles": 49212,
+      "manifold_edges": 73818,
+      "weld_mm": 0.0001
+    },
+    "split-420-1-2.stl": {
+      "imported_meshes": 1,
+      "triangles": 49212,
+      "manifold_edges": 73818,
+      "weld_mm": 0.0001
+    }
+  }
+}
