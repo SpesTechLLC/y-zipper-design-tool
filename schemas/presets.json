@@ -1,0 +1,35 @@
+{
+  "presets": [
+    {
+      "name": "straight",
+      "design": {}
+    },
+    {
+      "name": "arc",
+      "design": {
+        "path": "arc",
+        "arc_radius_mm": 150,
+        "bend_angle_deg": 90
+      }
+    },
+    {
+      "name": "flat",
+      "design": {
+        "mode": "flat"
+      }
+    },
+    {
+      "name": "long_split",
+      "design": {
+        "mode": "flat",
+        "length_mm": 420,
+        "split": true
+      }
+    }
+  ],
+  "coupons": [
+    "fit",
+    "clearance",
+    "bridge"
+  ]
+}

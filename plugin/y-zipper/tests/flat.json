@@ -1,0 +1,22 @@
+{
+  "entry": "generate",
+  "params": {
+    "mode": "flat",
+    "length_mm": 32
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "model": {
+          "id": "YZ-001",
+          "design": {
+            "mode": "flat"
+          }
+        }
+      }
+    },
+    "model": {
+      "body_count": 3
+    }
+  }
+}

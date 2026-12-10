@@ -1,0 +1,56 @@
+{
+  "requests": [
+    {
+      "name": "y-zipper.validate",
+      "arguments": {
+        "length_mm": 300,
+        "width_mm": 30
+      }
+    },
+    {
+      "name": "y-zipper.generate",
+      "arguments": {
+        "path": "arc",
+        "arc_radius_mm": 150,
+        "bend_angle_deg": 90
+      }
+    },
+    {
+      "name": "y-zipper.generate-test-piece",
+      "arguments": {
+        "kind": "clearance"
+      }
+    },
+    {
+      "name": "y-zipper.generate",
+      "arguments": {
+        "mode": "flat",
+        "length_mm": 420,
+        "split": true
+      }
+    },
+    {
+      "name": "y-zipper.regenerate",
+      "arguments": {
+        "model_id": "YZ-001",
+        "width_mm": 30
+      }
+    }
+  ],
+  "validated_300mm_response_excerpt": {
+    "valid": true,
+    "plan": {
+      "tooth_count": 37,
+      "actual_pitch_mm": 8.108108108108109,
+      "centreline_length_mm": 300,
+      "expected_bodies": 3,
+      "tiles": [
+        {
+          "first_tooth": 0,
+          "tooth_count": 37,
+          "length_mm": 300
+        }
+      ]
+    }
+  }
+}

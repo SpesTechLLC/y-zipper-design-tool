@@ -1,0 +1,11 @@
+{
+  "entry": "generate-test-piece",
+  "params": {
+    "kind": "bridge"
+  },
+  "expect": {
+    "model": {
+      "body_count": 9
+    }
+  }
+}

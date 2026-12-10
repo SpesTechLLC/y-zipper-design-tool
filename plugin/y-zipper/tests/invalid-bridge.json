@@ -1,0 +1,10 @@
+{
+  "entry": "validate",
+  "params": {
+    "bridge_thickness_mm": 2.2
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "bridge"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "entry": "regenerate",
+  "params": {
+    "model_id": "YZ-999",
+    "length_mm": 50
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "list-models"
+  }
+}

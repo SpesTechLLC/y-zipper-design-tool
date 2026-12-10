@@ -1,0 +1,3016 @@
+{
+  "straight-100": {
+    "input": {
+      "length_mm": 100
+    },
+    "entry": "generate",
+    "elapsed_ms": 613,
+    "response": {
+      "interference": {
+        "count": 0
+      },
+      "measurement": {
+        "bodies": [
+          {
+            "area_mm2": 4732.676603066312,
+            "bbox": {
+              "max": [
+                100,
+                11,
+                6.350852961
+              ],
+              "min": [
+                0,
+                -11,
+                4.350852961
+              ]
+            },
+            "center_of_mass": [
+              49.999999998447706,
+              -6.006839552464526e-16,
+              5.354072150363388
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 516,
+            "face_types": {
+              "plane": 174
+            },
+            "faces": 174,
+            "kernel": {
+              "edges": 516,
+              "faces": 174,
+              "shells": 1,
+              "vertices": 344
+            },
+            "mass_g": 4.414465095881156,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 A",
+            "notes": [],
+            "vertices": 344,
+            "volume_mm3": 3422.0659657993456
+          },
+          {
+            "area_mm2": 4732.676603066309,
+            "bbox": {
+              "max": [
+                100,
+                1.732050807568876,
+                7.350852960628826
+              ],
+              "min": [
+                0,
+                -10.999999999999998,
+                -12.701705922628827
+              ]
+            },
+            "center_of_mass": [
+              49.99999999844771,
+              -4.6367624959838425,
+              -2.677036075681701
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 516,
+            "face_types": {
+              "plane": 174
+            },
+            "faces": 174,
+            "kernel": {
+              "edges": 516,
+              "faces": 174,
+              "shells": 1,
+              "vertices": 344
+            },
+            "mass_g": 4.414465095881162,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 B",
+            "notes": [],
+            "vertices": 344,
+            "volume_mm3": 3422.065965799351
+          },
+          {
+            "area_mm2": 4732.676603066311,
+            "bbox": {
+              "max": [
+                100,
+                11.000000000000004,
+                7.350852960628822
+              ],
+              "min": [
+                0,
+                -1.732050807568882,
+                -12.701705922628824
+              ]
+            },
+            "center_of_mass": [
+              49.999999998447706,
+              4.636762495983844,
+              -2.677036075681698
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 516,
+            "face_types": {
+              "plane": 174
+            },
+            "faces": 174,
+            "kernel": {
+              "edges": 516,
+              "faces": 174,
+              "shells": 1,
+              "vertices": 344
+            },
+            "mass_g": 4.414465095881164,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 C",
+            "notes": [],
+            "vertices": 344,
+            "volume_mm3": 3422.0659657993524
+          }
+        ],
+        "body_count": 3,
+        "total": {
+          "area_mm2": 14198.029809198932,
+          "edges": 1548,
+          "faces": 522,
+          "mass_g": 13.243395287643482,
+          "open_bodies_skipped": 0,
+          "vertices": 1032,
+          "volume_mm3": 10266.19789739805
+        }
+      },
+      "model": {
+        "coupon": null,
+        "design": {
+          "arc_radius_mm": 150,
+          "bed_x_mm": 256,
+          "bed_y_mm": 256,
+          "bed_z_mm": 256,
+          "bend_angle_deg": 90,
+          "bridge_thickness_mm": 0.6,
+          "clearance_mm": 0.25,
+          "engagement_mm": 2,
+          "heading_deg": 0,
+          "layer_mm": 0.2,
+          "length_mm": 100,
+          "mode": "zipped",
+          "nozzle_mm": 0.4,
+          "origin_x_mm": 0,
+          "origin_y_mm": 0,
+          "origin_z_mm": 0,
+          "path": "straight",
+          "pitch_mm": 8,
+          "roll_deg": 0,
+          "split": false,
+          "tooth_count": null,
+          "tooth_depth_mm": 2,
+          "width_mm": 22
+        },
+        "id": "YZ-001",
+        "plugin_version": "0.1.0",
+        "strips": [
+          {
+            "body": "YZ-001 V1 P1 A",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "plate": 1,
+            "strip": 1,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P1 B",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "plate": 1,
+            "strip": 2,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P1 C",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              9,
+              10,
+              11,
+              12
+            ],
+            "plate": 1,
+            "strip": 3,
+            "variant": 1
+          }
+        ]
+      },
+      "plans": [
+        {
+          "actual_pitch_mm": 8.333333333333334,
+          "centreline_length_mm": 100,
+          "expected_bodies": 3,
+          "tiles": [
+            {
+              "first_tooth": 0,
+              "length_mm": 100,
+              "tooth_count": 12
+            }
+          ],
+          "tooth_count": 12,
+          "warnings": [
+            "Experimental tooth profile. Measure fit and bridge fatigue on a printed coupon."
+          ]
+        }
+      ]
+    }
+  },
+  "straight-300": {
+    "input": {
+      "length_mm": 300,
+      "width_mm": 30
+    },
+    "entry": "generate",
+    "elapsed_ms": 2774,
+    "response": {
+      "interference": {
+        "count": 0
+      },
+      "measurement": {
+        "bodies": [
+          {
+            "area_mm2": 20002.32524946722,
+            "bbox": {
+              "max": [
+                300,
+                15,
+                8.660254038
+              ],
+              "min": [
+                0,
+                -15,
+                6.660254038
+              ]
+            },
+            "center_of_mass": [
+              149.99999999833568,
+              7.747842406134924e-14,
+              7.663377324347038
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 1566,
+            "face_types": {
+              "plane": 524
+            },
+            "faces": 524,
+            "kernel": {
+              "edges": 1566,
+              "faces": 524,
+              "shells": 1,
+              "vertices": 1044
+            },
+            "mass_g": 19.255295005864696,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 A",
+            "notes": [],
+            "vertices": 1044,
+            "volume_mm3": 14926.585275864103
+          },
+          {
+            "area_mm2": 20002.325249467227,
+            "bbox": {
+              "max": [
+                300,
+                1.732050807568875,
+                9.66025403776658
+              ],
+              "min": [
+                0,
+                -14.999999999999996,
+                -17.320508075766583
+              ]
+            },
+            "center_of_mass": [
+              149.99999999833574,
+              -6.636679441535415,
+              -3.8316886621734816
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 1566,
+            "face_types": {
+              "plane": 524
+            },
+            "faces": 524,
+            "kernel": {
+              "edges": 1566,
+              "faces": 524,
+              "shells": 1,
+              "vertices": 1044
+            },
+            "mass_g": 19.255295005864795,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 B",
+            "notes": [],
+            "vertices": 1044,
+            "volume_mm3": 14926.58527586418
+          },
+          {
+            "area_mm2": 20002.32524946723,
+            "bbox": {
+              "max": [
+                300,
+                15.000000000000009,
+                9.660254037766578
+              ],
+              "min": [
+                0,
+                -1.732050807568884,
+                -17.320508075766575
+              ]
+            },
+            "center_of_mass": [
+              149.9999999983357,
+              6.6366794415354065,
+              -3.831688662173471
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 1566,
+            "face_types": {
+              "plane": 524
+            },
+            "faces": 524,
+            "kernel": {
+              "edges": 1566,
+              "faces": 524,
+              "shells": 1,
+              "vertices": 1044
+            },
+            "mass_g": 19.25529500586467,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 C",
+            "notes": [],
+            "vertices": 1044,
+            "volume_mm3": 14926.585275864085
+          }
+        ],
+        "body_count": 3,
+        "total": {
+          "area_mm2": 60006.97574840167,
+          "edges": 4698,
+          "faces": 1572,
+          "mass_g": 57.76588501759416,
+          "open_bodies_skipped": 0,
+          "vertices": 3132,
+          "volume_mm3": 44779.75582759237
+        }
+      },
+      "model": {
+        "coupon": null,
+        "design": {
+          "arc_radius_mm": 150,
+          "bed_x_mm": 256,
+          "bed_y_mm": 256,
+          "bed_z_mm": 256,
+          "bend_angle_deg": 90,
+          "bridge_thickness_mm": 0.6,
+          "clearance_mm": 0.25,
+          "engagement_mm": 2,
+          "heading_deg": 0,
+          "layer_mm": 0.2,
+          "length_mm": 300,
+          "mode": "zipped",
+          "nozzle_mm": 0.4,
+          "origin_x_mm": 0,
+          "origin_y_mm": 0,
+          "origin_z_mm": 0,
+          "path": "straight",
+          "pitch_mm": 8,
+          "roll_deg": 0,
+          "split": false,
+          "tooth_count": null,
+          "tooth_depth_mm": 2,
+          "width_mm": 30
+        },
+        "id": "YZ-001",
+        "plugin_version": "0.1.0",
+        "strips": [
+          {
+            "body": "YZ-001 V1 P1 A",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "plate": 1,
+            "strip": 1,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P1 B",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "plate": 1,
+            "strip": 2,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P1 C",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              9,
+              10,
+              11,
+              12
+            ],
+            "plate": 1,
+            "strip": 3,
+            "variant": 1
+          }
+        ]
+      },
+      "plans": [
+        {
+          "actual_pitch_mm": 8.108108108108109,
+          "centreline_length_mm": 300,
+          "expected_bodies": 3,
+          "tiles": [
+            {
+              "first_tooth": 0,
+              "length_mm": 300,
+              "tooth_count": 37
+            }
+          ],
+          "tooth_count": 37,
+          "warnings": [
+            "Experimental tooth profile. Measure fit and bridge fatigue on a printed coupon.",
+            "Many teeth. CAD recomputation and live preview can take longer."
+          ]
+        }
+      ]
+    }
+  },
+  "arc-150-r90": {
+    "input": {
+      "path": "arc",
+      "arc_radius_mm": 150,
+      "bend_angle_deg": 90
+    },
+    "entry": "generate",
+    "elapsed_ms": 7574,
+    "response": {
+      "interference": {
+        "count": 0
+      },
+      "measurement": {
+        "bodies": [
+          {
+            "area_mm2": 11605.21160945194,
+            "bbox": {
+              "max": [
+                160.9372700496731,
+                150,
+                6.350852961000003
+              ],
+              "min": [
+                0,
+                -10.999944097555776,
+                4.350852961
+              ]
+            },
+            "center_of_mass": [
+              95.59338487967824,
+              54.34449012400937,
+              5.354046637138398
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 1056,
+            "face_types": {
+              "cylinder": 176,
+              "plane": 178
+            },
+            "faces": 354,
+            "kernel": {
+              "edges": 1056,
+              "faces": 354,
+              "shells": 1,
+              "vertices": 704
+            },
+            "mass_g": 10.753516102619027,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 A",
+            "notes": [],
+            "vertices": 704,
+            "volume_mm3": 8336.058994278315
+          },
+          {
+            "area_mm2": 11894.516879748324,
+            "bbox": {
+              "max": [
+                160.99994409726096,
+                150,
+                7.350852960629377
+              ],
+              "min": [
+                0,
+                -10.937270049374202,
+                -12.70170592262883
+              ]
+            },
+            "center_of_mass": [
+              98.49367239874184,
+              51.53738954372126,
+              -2.591561460715054
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 1056,
+            "face_types": {
+              "cone": 236,
+              "plane": 118
+            },
+            "faces": 354,
+            "kernel": {
+              "edges": 1056,
+              "faces": 354,
+              "shells": 1,
+              "vertices": 704
+            },
+            "mass_g": 11.085924519220116,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 B",
+            "notes": [],
+            "vertices": 704,
+            "volume_mm3": 8593.739937379934
+          },
+          {
+            "area_mm2": 11315.906339218638,
+            "bbox": {
+              "max": [
+                151.73199812262018,
+                150.00000000000003,
+                7.350852960628823
+              ],
+              "min": [
+                0,
+                -1.67293190014347,
+                -12.701705922700588
+              ]
+            },
+            "center_of_mass": [
+              92.59205224133277,
+              57.439010848487314,
+              -2.7679372353686715
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 1056,
+            "face_types": {
+              "cone": 236,
+              "plane": 118
+            },
+            "faces": 354,
+            "kernel": {
+              "edges": 1056,
+              "faces": 354,
+              "shells": 1,
+              "vertices": 704
+            },
+            "mass_g": 10.42110768376034,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 C",
+            "notes": [],
+            "vertices": 704,
+            "volume_mm3": 8078.378049426619
+          }
+        ],
+        "body_count": 3,
+        "total": {
+          "area_mm2": 34815.6348284189,
+          "edges": 3168,
+          "faces": 1062,
+          "mass_g": 32.260548305599485,
+          "open_bodies_skipped": 0,
+          "vertices": 2112,
+          "volume_mm3": 25008.17698108487
+        }
+      },
+      "model": {
+        "coupon": null,
+        "design": {
+          "arc_radius_mm": 150,
+          "bed_x_mm": 256,
+          "bed_y_mm": 256,
+          "bed_z_mm": 256,
+          "bend_angle_deg": 90,
+          "bridge_thickness_mm": 0.6,
+          "clearance_mm": 0.25,
+          "engagement_mm": 2,
+          "heading_deg": 0,
+          "layer_mm": 0.2,
+          "length_mm": 100,
+          "mode": "zipped",
+          "nozzle_mm": 0.4,
+          "origin_x_mm": 0,
+          "origin_y_mm": 0,
+          "origin_z_mm": 0,
+          "path": "arc",
+          "pitch_mm": 8,
+          "roll_deg": 0,
+          "split": false,
+          "tooth_count": null,
+          "tooth_depth_mm": 2,
+          "width_mm": 22
+        },
+        "id": "YZ-001",
+        "plugin_version": "0.1.0",
+        "strips": [
+          {
+            "body": "YZ-001 V1 P1 A",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "plate": 1,
+            "strip": 1,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P1 B",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "plate": 1,
+            "strip": 2,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P1 C",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "plate": 1,
+            "strip": 3,
+            "variant": 1
+          }
+        ]
+      },
+      "plans": [
+        {
+          "actual_pitch_mm": 8.124808586870154,
+          "centreline_length_mm": 235.61944901923448,
+          "expected_bodies": 3,
+          "tiles": [
+            {
+              "first_tooth": 0,
+              "length_mm": 235.61944901923448,
+              "tooth_count": 29
+            }
+          ],
+          "tooth_count": 29,
+          "warnings": [
+            "Experimental tooth profile. Measure fit and bridge fatigue on a printed coupon."
+          ]
+        }
+      ]
+    }
+  },
+  "arc-right": {
+    "input": {
+      "path": "arc",
+      "arc_radius_mm": 70,
+      "bend_angle_deg": -45
+    },
+    "entry": "generate",
+    "elapsed_ms": 2076,
+    "response": {
+      "interference": {
+        "count": 0
+      },
+      "measurement": {
+        "bodies": [
+          {
+            "area_mm2": 2662.121792627378,
+            "bbox": {
+              "max": [
+                57.17328006626927,
+                10.816983823273365,
+                6.350852961000001
+              ],
+              "min": [
+                0,
+                -25.57531570653502,
+                4.350852960999999
+              ]
+            },
+            "center_of_mass": [
+              26.376621879975723,
+              -6.622646484193924,
+              5.3536740189934875
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 228,
+            "face_types": {
+              "cylinder": 38,
+              "plane": 40
+            },
+            "faces": 78,
+            "kernel": {
+              "edges": 228,
+              "faces": 78,
+              "shells": 1,
+              "vertices": 152
+            },
+            "mass_g": 2.5187357216187296,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 A",
+            "notes": [],
+            "vertices": 152,
+            "volume_mm3": 1952.5083113323485
+          },
+          {
+            "area_mm2": 2517.1282326014953,
+            "bbox": {
+              "max": [
+                49.32077709358364,
+                1.7319364388786882,
+                7.350852960631471
+              ],
+              "min": [
+                0,
+                -28.206267716470407,
+                -12.701705922628827
+              ]
+            },
+            "center_of_mass": [
+              24.368530612613785,
+              -11.018434888104125,
+              -2.8793775229527414
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 228,
+            "face_types": {
+              "cone": 52,
+              "plane": 26
+            },
+            "faces": 78,
+            "kernel": {
+              "edges": 228,
+              "faces": 78,
+              "shells": 1,
+              "vertices": 152
+            },
+            "mass_g": 2.351908423073915,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 B",
+            "notes": [],
+            "vertices": 152,
+            "volume_mm3": 1823.184824088306
+          },
+          {
+            "area_mm2": 2807.115352661321,
+            "bbox": {
+              "max": [
+                55.86249382010278,
+                10.999870854869682,
+                7.350852960628823
+              ],
+              "min": [
+                0,
+                -21.64114589666066,
+                -12.701705922897162
+              ]
+            },
+            "center_of_mass": [
+              27.821030052975143,
+              -2.6833744830677357,
+              -2.499460149143196
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 228,
+            "face_types": {
+              "cone": 52,
+              "plane": 26
+            },
+            "faces": 78,
+            "kernel": {
+              "edges": 228,
+              "faces": 78,
+              "shells": 1,
+              "vertices": 152
+            },
+            "mass_g": 2.6855630197809823,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 C",
+            "notes": [],
+            "vertices": 152,
+            "volume_mm3": 2081.831798279831
+          }
+        ],
+        "body_count": 3,
+        "total": {
+          "area_mm2": 7986.365377890195,
+          "edges": 684,
+          "faces": 234,
+          "mass_g": 7.556207164473626,
+          "open_bodies_skipped": 0,
+          "vertices": 456,
+          "volume_mm3": 5857.524933700486
+        }
+      },
+      "model": {
+        "coupon": null,
+        "design": {
+          "arc_radius_mm": 70,
+          "bed_x_mm": 256,
+          "bed_y_mm": 256,
+          "bed_z_mm": 256,
+          "bend_angle_deg": -45,
+          "bridge_thickness_mm": 0.6,
+          "clearance_mm": 0.25,
+          "engagement_mm": 2,
+          "heading_deg": 0,
+          "layer_mm": 0.2,
+          "length_mm": 100,
+          "mode": "zipped",
+          "nozzle_mm": 0.4,
+          "origin_x_mm": 0,
+          "origin_y_mm": 0,
+          "origin_z_mm": 0,
+          "path": "arc",
+          "pitch_mm": 8,
+          "roll_deg": 0,
+          "split": false,
+          "tooth_count": null,
+          "tooth_depth_mm": 2,
+          "width_mm": 22
+        },
+        "id": "YZ-001",
+        "plugin_version": "0.1.0",
+        "strips": [
+          {
+            "body": "YZ-001 V1 P1 A",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "plate": 1,
+            "strip": 1,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P1 B",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "plate": 1,
+            "strip": 2,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P1 C",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "plate": 1,
+            "strip": 3,
+            "variant": 1
+          }
+        ]
+      },
+      "plans": [
+        {
+          "actual_pitch_mm": 9.16297857297023,
+          "centreline_length_mm": 54.97787143782138,
+          "expected_bodies": 3,
+          "tiles": [
+            {
+              "first_tooth": 0,
+              "length_mm": 54.97787143782138,
+              "tooth_count": 6
+            }
+          ],
+          "tooth_count": 6,
+          "warnings": [
+            "Experimental tooth profile. Measure fit and bridge fatigue on a printed coupon."
+          ]
+        }
+      ]
+    }
+  },
+  "fit-coupon": {
+    "input": {
+      "kind": "fit"
+    },
+    "entry": "generate-test-piece",
+    "elapsed_ms": 326,
+    "response": {
+      "interference": null,
+      "measurement": {
+        "bodies": [
+          {
+            "area_mm2": 1532.7477819414871,
+            "bbox": {
+              "max": [
+                36,
+                26,
+                2
+              ],
+              "min": [
+                4,
+                4,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              15,
+              0.9966419240614696
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.410629116378764,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 A",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1093.5109429292745
+          },
+          {
+            "area_mm2": 1532.7477819414862,
+            "bbox": {
+              "max": [
+                36,
+                52,
+                2
+              ],
+              "min": [
+                4,
+                30,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              41,
+              0.9966419240614696
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.4106291163787632,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 B",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1093.5109429292738
+          },
+          {
+            "area_mm2": 1532.7477819414871,
+            "bbox": {
+              "max": [
+                36,
+                78,
+                2
+              ],
+              "min": [
+                4,
+                56,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              67,
+              0.9966419240614696
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.410629116378764,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 C",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1093.5109429292745
+          }
+        ],
+        "body_count": 3,
+        "total": {
+          "area_mm2": 4598.24334582446,
+          "edges": 540,
+          "faces": 186,
+          "mass_g": 4.231887349136291,
+          "open_bodies_skipped": 0,
+          "vertices": 360,
+          "volume_mm3": 3280.5328287878224
+        }
+      },
+      "model": {
+        "coupon": "fit",
+        "design": {
+          "arc_radius_mm": 150,
+          "bed_x_mm": 256,
+          "bed_y_mm": 256,
+          "bed_z_mm": 256,
+          "bend_angle_deg": 90,
+          "bridge_thickness_mm": 0.6,
+          "clearance_mm": 0.25,
+          "engagement_mm": 2,
+          "heading_deg": 0,
+          "layer_mm": 0.2,
+          "length_mm": 32,
+          "mode": "flat",
+          "nozzle_mm": 0.4,
+          "origin_x_mm": 0,
+          "origin_y_mm": 0,
+          "origin_z_mm": 0,
+          "path": "straight",
+          "pitch_mm": 8,
+          "roll_deg": 0,
+          "split": false,
+          "tooth_count": 4,
+          "tooth_depth_mm": 2,
+          "width_mm": 22
+        },
+        "id": "YZ-001",
+        "plugin_version": "0.1.0",
+        "strips": [
+          {
+            "body": "YZ-001 V1 P1 A",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "plate": 1,
+            "strip": 1,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P1 B",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "plate": 1,
+            "strip": 2,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P1 C",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              9,
+              10,
+              11,
+              12
+            ],
+            "plate": 1,
+            "strip": 3,
+            "variant": 1
+          }
+        ]
+      },
+      "plans": [
+        {
+          "actual_pitch_mm": 8,
+          "centreline_length_mm": 32,
+          "expected_bodies": 3,
+          "tiles": [
+            {
+              "first_tooth": 0,
+              "length_mm": 32,
+              "tooth_count": 4
+            }
+          ],
+          "tooth_count": 4,
+          "warnings": [
+            "Experimental tooth profile. Measure fit and bridge fatigue on a printed coupon.",
+            "Each tile is a separate build plate. Export its three named strips together."
+          ]
+        }
+      ]
+    }
+  },
+  "clearance-coupons": {
+    "input": {
+      "kind": "clearance"
+    },
+    "entry": "generate-test-piece",
+    "elapsed_ms": 1060,
+    "response": {
+      "interference": null,
+      "measurement": {
+        "bodies": [
+          {
+            "area_mm2": 1551.8084400476766,
+            "bbox": {
+              "max": [
+                36,
+                26,
+                2
+              ],
+              "min": [
+                4,
+                4,
+                0
+              ]
+            },
+            "center_of_mass": [
+              19.999999999999996,
+              15,
+              0.998013716776254
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.440229653958903,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 A",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1116.4570960921728
+          },
+          {
+            "area_mm2": 1551.808440047677,
+            "bbox": {
+              "max": [
+                36,
+                52,
+                2
+              ],
+              "min": [
+                4,
+                30,
+                0
+              ]
+            },
+            "center_of_mass": [
+              19.999999999999996,
+              41,
+              0.998013716776254
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.4402296539589032,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 B",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1116.457096092173
+          },
+          {
+            "area_mm2": 1551.808440047677,
+            "bbox": {
+              "max": [
+                36,
+                78,
+                2
+              ],
+              "min": [
+                4,
+                56,
+                0
+              ]
+            },
+            "center_of_mass": [
+              19.999999999999996,
+              67,
+              0.998013716776254
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.4402296539589032,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 C",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1116.457096092173
+          },
+          {
+            "area_mm2": 1542.2322550129763,
+            "bbox": {
+              "max": [
+                36,
+                108,
+                2
+              ],
+              "min": [
+                4,
+                86,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              97,
+              0.9973241655501912
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.4254514139589034,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V2 P1 A",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1105.0010960921732
+          },
+          {
+            "area_mm2": 1542.2322550129763,
+            "bbox": {
+              "max": [
+                36,
+                134,
+                2
+              ],
+              "min": [
+                4,
+                112,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              123,
+              0.9973241655501912
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.4254514139589034,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V2 P1 B",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1105.0010960921732
+          },
+          {
+            "area_mm2": 1542.2322550129763,
+            "bbox": {
+              "max": [
+                36,
+                160,
+                2
+              ],
+              "min": [
+                4,
+                138,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              149,
+              0.9973241655501912
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.4254514139589034,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V2 P1 C",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1105.0010960921732
+          },
+          {
+            "area_mm2": 1532.747781941485,
+            "bbox": {
+              "max": [
+                36,
+                190,
+                2
+              ],
+              "min": [
+                4,
+                168,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              179,
+              0.9966419240614696
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.410629116378762,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V3 P1 A",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1093.510942929273
+          },
+          {
+            "area_mm2": 1532.747781941485,
+            "bbox": {
+              "max": [
+                36,
+                216,
+                2
+              ],
+              "min": [
+                4,
+                194,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              205,
+              0.9966419240614696
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.410629116378762,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V3 P1 B",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1093.510942929273
+          },
+          {
+            "area_mm2": 1532.747781941485,
+            "bbox": {
+              "max": [
+                36,
+                242,
+                2
+              ],
+              "min": [
+                4,
+                220,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              231,
+              0.9966419240614696
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.410629116378762,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V3 P1 C",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1093.510942929273
+          },
+          {
+            "area_mm2": 1523.2220772040782,
+            "bbox": {
+              "max": [
+                36,
+                272,
+                2
+              ],
+              "min": [
+                4,
+                250,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              261,
+              0.995955405291206
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.3957863368627363,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V4 P1 A",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1082.0049122966948
+          },
+          {
+            "area_mm2": 1523.2220772040782,
+            "bbox": {
+              "max": [
+                36,
+                298,
+                2
+              ],
+              "min": [
+                4,
+                276,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              287,
+              0.995955405291206
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.3957863368627363,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V4 P1 B",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1082.0049122966948
+          },
+          {
+            "area_mm2": 1523.2220772040782,
+            "bbox": {
+              "max": [
+                36,
+                324,
+                2
+              ],
+              "min": [
+                4,
+                302,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              313,
+              0.995955405291206
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.3957863368627363,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V4 P1 C",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1082.0049122966948
+          }
+        ],
+        "body_count": 12,
+        "total": {
+          "area_mm2": 18450.03166261865,
+          "edges": 2160,
+          "faces": 744,
+          "mass_g": 17.016289563477915,
+          "open_bodies_skipped": 0,
+          "vertices": 1440,
+          "volume_mm3": 13190.922142230946
+        }
+      },
+      "model": {
+        "coupon": "clearance",
+        "design": {
+          "arc_radius_mm": 150,
+          "bed_x_mm": 256,
+          "bed_y_mm": 256,
+          "bed_z_mm": 256,
+          "bend_angle_deg": 90,
+          "bridge_thickness_mm": 0.6,
+          "clearance_mm": 0.15,
+          "engagement_mm": 2,
+          "heading_deg": 0,
+          "layer_mm": 0.2,
+          "length_mm": 32,
+          "mode": "flat",
+          "nozzle_mm": 0.4,
+          "origin_x_mm": 0,
+          "origin_y_mm": 0,
+          "origin_z_mm": 0,
+          "path": "straight",
+          "pitch_mm": 8,
+          "roll_deg": 0,
+          "split": false,
+          "tooth_count": 4,
+          "tooth_depth_mm": 2,
+          "width_mm": 22
+        },
+        "id": "YZ-001",
+        "plugin_version": "0.1.0",
+        "strips": [
+          {
+            "body": "YZ-001 V1 P1 A",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.15,
+            "feature_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "plate": 1,
+            "strip": 1,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P1 B",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.15,
+            "feature_ids": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "plate": 1,
+            "strip": 2,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P1 C",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.15,
+            "feature_ids": [
+              9,
+              10,
+              11,
+              12
+            ],
+            "plate": 1,
+            "strip": 3,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V2 P1 A",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.2,
+            "feature_ids": [
+              13,
+              14,
+              15,
+              16
+            ],
+            "plate": 1,
+            "strip": 1,
+            "variant": 2
+          },
+          {
+            "body": "YZ-001 V2 P1 B",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.2,
+            "feature_ids": [
+              17,
+              18,
+              19,
+              20
+            ],
+            "plate": 1,
+            "strip": 2,
+            "variant": 2
+          },
+          {
+            "body": "YZ-001 V2 P1 C",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.2,
+            "feature_ids": [
+              21,
+              22,
+              23,
+              24
+            ],
+            "plate": 1,
+            "strip": 3,
+            "variant": 2
+          },
+          {
+            "body": "YZ-001 V3 P1 A",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              25,
+              26,
+              27,
+              28
+            ],
+            "plate": 1,
+            "strip": 1,
+            "variant": 3
+          },
+          {
+            "body": "YZ-001 V3 P1 B",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              29,
+              30,
+              31,
+              32
+            ],
+            "plate": 1,
+            "strip": 2,
+            "variant": 3
+          },
+          {
+            "body": "YZ-001 V3 P1 C",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              33,
+              34,
+              35,
+              36
+            ],
+            "plate": 1,
+            "strip": 3,
+            "variant": 3
+          },
+          {
+            "body": "YZ-001 V4 P1 A",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.3,
+            "feature_ids": [
+              37,
+              38,
+              39,
+              40
+            ],
+            "plate": 1,
+            "strip": 1,
+            "variant": 4
+          },
+          {
+            "body": "YZ-001 V4 P1 B",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.3,
+            "feature_ids": [
+              41,
+              42,
+              43,
+              44
+            ],
+            "plate": 1,
+            "strip": 2,
+            "variant": 4
+          },
+          {
+            "body": "YZ-001 V4 P1 C",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.3,
+            "feature_ids": [
+              45,
+              46,
+              47,
+              48
+            ],
+            "plate": 1,
+            "strip": 3,
+            "variant": 4
+          }
+        ]
+      },
+      "plans": [
+        {
+          "actual_pitch_mm": 8,
+          "centreline_length_mm": 32,
+          "expected_bodies": 3,
+          "tiles": [
+            {
+              "first_tooth": 0,
+              "length_mm": 32,
+              "tooth_count": 4
+            }
+          ],
+          "tooth_count": 4,
+          "warnings": [
+            "Experimental tooth profile. Measure fit and bridge fatigue on a printed coupon.",
+            "Each tile is a separate build plate. Export its three named strips together."
+          ]
+        },
+        {
+          "actual_pitch_mm": 8,
+          "centreline_length_mm": 32,
+          "expected_bodies": 3,
+          "tiles": [
+            {
+              "first_tooth": 0,
+              "length_mm": 32,
+              "tooth_count": 4
+            }
+          ],
+          "tooth_count": 4,
+          "warnings": [
+            "Experimental tooth profile. Measure fit and bridge fatigue on a printed coupon.",
+            "Each tile is a separate build plate. Export its three named strips together."
+          ]
+        },
+        {
+          "actual_pitch_mm": 8,
+          "centreline_length_mm": 32,
+          "expected_bodies": 3,
+          "tiles": [
+            {
+              "first_tooth": 0,
+              "length_mm": 32,
+              "tooth_count": 4
+            }
+          ],
+          "tooth_count": 4,
+          "warnings": [
+            "Experimental tooth profile. Measure fit and bridge fatigue on a printed coupon.",
+            "Each tile is a separate build plate. Export its three named strips together."
+          ]
+        },
+        {
+          "actual_pitch_mm": 8,
+          "centreline_length_mm": 32,
+          "expected_bodies": 3,
+          "tiles": [
+            {
+              "first_tooth": 0,
+              "length_mm": 32,
+              "tooth_count": 4
+            }
+          ],
+          "tooth_count": 4,
+          "warnings": [
+            "Experimental tooth profile. Measure fit and bridge fatigue on a printed coupon.",
+            "Each tile is a separate build plate. Export its three named strips together."
+          ]
+        }
+      ]
+    }
+  },
+  "bridge-coupons": {
+    "input": {
+      "kind": "bridge"
+    },
+    "entry": "generate-test-piece",
+    "elapsed_ms": 727,
+    "response": {
+      "interference": null,
+      "measurement": {
+        "bodies": [
+          {
+            "area_mm2": 1542.839475615689,
+            "bbox": {
+              "max": [
+                36,
+                26,
+                2
+              ],
+              "min": [
+                4,
+                4,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              15,
+              0.9974373680884712
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.40837340223881,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 A",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1091.762327316907
+          },
+          {
+            "area_mm2": 1542.8394756156886,
+            "bbox": {
+              "max": [
+                36,
+                52,
+                2
+              ],
+              "min": [
+                4,
+                30,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              41,
+              0.9974373680884714
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.40837340223881,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 B",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1091.7623273169067
+          },
+          {
+            "area_mm2": 1542.839475615689,
+            "bbox": {
+              "max": [
+                36,
+                78,
+                2
+              ],
+              "min": [
+                4,
+                56,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              67,
+              0.9974373680884712
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.40837340223881,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 C",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1091.762327316907
+          },
+          {
+            "area_mm2": 1532.7477819414885,
+            "bbox": {
+              "max": [
+                36,
+                108,
+                2
+              ],
+              "min": [
+                4,
+                86,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              97,
+              0.9966419240614696
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.4106291163787643,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V2 P1 A",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1093.5109429292747
+          },
+          {
+            "area_mm2": 1532.7477819414864,
+            "bbox": {
+              "max": [
+                36,
+                134,
+                2
+              ],
+              "min": [
+                4,
+                112,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              123,
+              0.9966419240614696
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.4106291163787632,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V2 P1 B",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1093.5109429292738
+          },
+          {
+            "area_mm2": 1532.747781941485,
+            "bbox": {
+              "max": [
+                36,
+                160,
+                2
+              ],
+              "min": [
+                4,
+                138,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              149,
+              0.9966419240614696
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.410629116378762,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V2 P1 C",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1093.510942929273
+          },
+          {
+            "area_mm2": 1522.6560882672843,
+            "bbox": {
+              "max": [
+                36,
+                190,
+                2
+              ],
+              "min": [
+                4,
+                168,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              179,
+              0.9961683260949864
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.4128848305187152,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V3 P1 A",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1095.2595585416398
+          },
+          {
+            "area_mm2": 1522.6560882672843,
+            "bbox": {
+              "max": [
+                36,
+                216,
+                2
+              ],
+              "min": [
+                4,
+                194,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              205,
+              0.9961683260949864
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.4128848305187152,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V3 P1 B",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1095.2595585416398
+          },
+          {
+            "area_mm2": 1522.6560882672843,
+            "bbox": {
+              "max": [
+                36,
+                242,
+                2
+              ],
+              "min": [
+                4,
+                220,
+                0
+              ]
+            },
+            "center_of_mass": [
+              20,
+              231,
+              0.9961683260949864
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 180,
+            "face_types": {
+              "plane": 62
+            },
+            "faces": 62,
+            "kernel": {
+              "edges": 180,
+              "faces": 62,
+              "shells": 1,
+              "vertices": 120
+            },
+            "mass_g": 1.4128848305187152,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V3 P1 C",
+            "notes": [],
+            "vertices": 120,
+            "volume_mm3": 1095.2595585416398
+          }
+        ],
+        "body_count": 9,
+        "total": {
+          "area_mm2": 13794.730037473377,
+          "edges": 1620,
+          "faces": 558,
+          "mass_g": 12.695662047408868,
+          "open_bodies_skipped": 0,
+          "vertices": 1080,
+          "volume_mm3": 9841.598486363464
+        }
+      },
+      "model": {
+        "coupon": "bridge",
+        "design": {
+          "arc_radius_mm": 150,
+          "bed_x_mm": 256,
+          "bed_y_mm": 256,
+          "bed_z_mm": 256,
+          "bend_angle_deg": 90,
+          "bridge_thickness_mm": 0.4,
+          "clearance_mm": 0.25,
+          "engagement_mm": 2,
+          "heading_deg": 0,
+          "layer_mm": 0.2,
+          "length_mm": 32,
+          "mode": "flat",
+          "nozzle_mm": 0.4,
+          "origin_x_mm": 0,
+          "origin_y_mm": 0,
+          "origin_z_mm": 0,
+          "path": "straight",
+          "pitch_mm": 8,
+          "roll_deg": 0,
+          "split": false,
+          "tooth_count": 4,
+          "tooth_depth_mm": 2,
+          "width_mm": 22
+        },
+        "id": "YZ-001",
+        "plugin_version": "0.1.0",
+        "strips": [
+          {
+            "body": "YZ-001 V1 P1 A",
+            "bridge_thickness_mm": 0.4,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "plate": 1,
+            "strip": 1,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P1 B",
+            "bridge_thickness_mm": 0.4,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "plate": 1,
+            "strip": 2,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P1 C",
+            "bridge_thickness_mm": 0.4,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              9,
+              10,
+              11,
+              12
+            ],
+            "plate": 1,
+            "strip": 3,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V2 P1 A",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              13,
+              14,
+              15,
+              16
+            ],
+            "plate": 1,
+            "strip": 1,
+            "variant": 2
+          },
+          {
+            "body": "YZ-001 V2 P1 B",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              17,
+              18,
+              19,
+              20
+            ],
+            "plate": 1,
+            "strip": 2,
+            "variant": 2
+          },
+          {
+            "body": "YZ-001 V2 P1 C",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              21,
+              22,
+              23,
+              24
+            ],
+            "plate": 1,
+            "strip": 3,
+            "variant": 2
+          },
+          {
+            "body": "YZ-001 V3 P1 A",
+            "bridge_thickness_mm": 0.8,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              25,
+              26,
+              27,
+              28
+            ],
+            "plate": 1,
+            "strip": 1,
+            "variant": 3
+          },
+          {
+            "body": "YZ-001 V3 P1 B",
+            "bridge_thickness_mm": 0.8,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              29,
+              30,
+              31,
+              32
+            ],
+            "plate": 1,
+            "strip": 2,
+            "variant": 3
+          },
+          {
+            "body": "YZ-001 V3 P1 C",
+            "bridge_thickness_mm": 0.8,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              33,
+              34,
+              35,
+              36
+            ],
+            "plate": 1,
+            "strip": 3,
+            "variant": 3
+          }
+        ]
+      },
+      "plans": [
+        {
+          "actual_pitch_mm": 8,
+          "centreline_length_mm": 32,
+          "expected_bodies": 3,
+          "tiles": [
+            {
+              "first_tooth": 0,
+              "length_mm": 32,
+              "tooth_count": 4
+            }
+          ],
+          "tooth_count": 4,
+          "warnings": [
+            "Experimental tooth profile. Measure fit and bridge fatigue on a printed coupon.",
+            "Each tile is a separate build plate. Export its three named strips together."
+          ]
+        },
+        {
+          "actual_pitch_mm": 8,
+          "centreline_length_mm": 32,
+          "expected_bodies": 3,
+          "tiles": [
+            {
+              "first_tooth": 0,
+              "length_mm": 32,
+              "tooth_count": 4
+            }
+          ],
+          "tooth_count": 4,
+          "warnings": [
+            "Experimental tooth profile. Measure fit and bridge fatigue on a printed coupon.",
+            "Each tile is a separate build plate. Export its three named strips together."
+          ]
+        },
+        {
+          "actual_pitch_mm": 8,
+          "centreline_length_mm": 32,
+          "expected_bodies": 3,
+          "tiles": [
+            {
+              "first_tooth": 0,
+              "length_mm": 32,
+              "tooth_count": 4
+            }
+          ],
+          "tooth_count": 4,
+          "warnings": [
+            "Experimental tooth profile. Measure fit and bridge fatigue on a printed coupon.",
+            "Each tile is a separate build plate. Export its three named strips together."
+          ]
+        }
+      ]
+    }
+  },
+  "split-420": {
+    "input": {
+      "mode": "flat",
+      "length_mm": 420,
+      "split": true
+    },
+    "entry": "generate",
+    "elapsed_ms": 3565,
+    "response": {
+      "interference": null,
+      "measurement": {
+        "bodies": [
+          {
+            "area_mm2": 9982.861211849124,
+            "bbox": {
+              "max": [
+                214,
+                26,
+                2
+              ],
+              "min": [
+                4,
+                4,
+                0
+              ]
+            },
+            "center_of_mass": [
+              109.00000000081394,
+              15.000000000000002,
+              0.9966750279979212
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 1104,
+            "face_types": {
+              "plane": 370
+            },
+            "faces": 370,
+            "kernel": {
+              "edges": 1104,
+              "faces": 370,
+              "shells": 1,
+              "vertices": 736
+            },
+            "mass_g": 9.260378129834391,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 A",
+            "notes": [],
+            "vertices": 736,
+            "volume_mm3": 7178.587697546041
+          },
+          {
+            "area_mm2": 9982.861211849116,
+            "bbox": {
+              "max": [
+                214,
+                52,
+                2
+              ],
+              "min": [
+                4,
+                30,
+                0
+              ]
+            },
+            "center_of_mass": [
+              109.00000000081396,
+              41,
+              0.9966750279979214
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 1104,
+            "face_types": {
+              "plane": 370
+            },
+            "faces": 370,
+            "kernel": {
+              "edges": 1104,
+              "faces": 370,
+              "shells": 1,
+              "vertices": 736
+            },
+            "mass_g": 9.260378129834391,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 B",
+            "notes": [],
+            "vertices": 736,
+            "volume_mm3": 7178.587697546039
+          },
+          {
+            "area_mm2": 9982.86121184912,
+            "bbox": {
+              "max": [
+                214,
+                78,
+                2
+              ],
+              "min": [
+                4,
+                56,
+                0
+              ]
+            },
+            "center_of_mass": [
+              109.00000000081394,
+              67.00000000000001,
+              0.9966750279979214
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 1104,
+            "face_types": {
+              "plane": 370
+            },
+            "faces": 370,
+            "kernel": {
+              "edges": 1104,
+              "faces": 370,
+              "shells": 1,
+              "vertices": 736
+            },
+            "mass_g": 9.260378129834391,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P1 C",
+            "notes": [],
+            "vertices": 736,
+            "volume_mm3": 7178.5876975460405
+          },
+          {
+            "area_mm2": 9982.861211849127,
+            "bbox": {
+              "max": [
+                214,
+                286,
+                2
+              ],
+              "min": [
+                4,
+                264,
+                0
+              ]
+            },
+            "center_of_mass": [
+              109.00000000081394,
+              275,
+              0.9966750279979212
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 1104,
+            "face_types": {
+              "plane": 370
+            },
+            "faces": 370,
+            "kernel": {
+              "edges": 1104,
+              "faces": 370,
+              "shells": 1,
+              "vertices": 736
+            },
+            "mass_g": 9.2603781298344,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P2 A",
+            "notes": [],
+            "vertices": 736,
+            "volume_mm3": 7178.587697546046
+          },
+          {
+            "area_mm2": 9982.861211849127,
+            "bbox": {
+              "max": [
+                214,
+                312,
+                2
+              ],
+              "min": [
+                4,
+                290,
+                0
+              ]
+            },
+            "center_of_mass": [
+              109.00000000081394,
+              301,
+              0.9966750279979212
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 1104,
+            "face_types": {
+              "plane": 370
+            },
+            "faces": 370,
+            "kernel": {
+              "edges": 1104,
+              "faces": 370,
+              "shells": 1,
+              "vertices": 736
+            },
+            "mass_g": 9.2603781298344,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P2 B",
+            "notes": [],
+            "vertices": 736,
+            "volume_mm3": 7178.587697546046
+          },
+          {
+            "area_mm2": 9982.861211849126,
+            "bbox": {
+              "max": [
+                214,
+                338,
+                2
+              ],
+              "min": [
+                4,
+                316,
+                0
+              ]
+            },
+            "center_of_mass": [
+              109.00000000081394,
+              327,
+              0.9966750279979212
+            ],
+            "closed": true,
+            "density_g_cm3": 1.29,
+            "edges": 1104,
+            "face_types": {
+              "plane": 370
+            },
+            "faces": 370,
+            "kernel": {
+              "edges": 1104,
+              "faces": 370,
+              "shells": 1,
+              "vertices": 736
+            },
+            "mass_g": 9.2603781298344,
+            "material": "Default",
+            "measured_by": "smlib",
+            "name": "YZ-001 V1 P2 C",
+            "notes": [],
+            "vertices": 736,
+            "volume_mm3": 7178.587697546047
+          }
+        ],
+        "body_count": 6,
+        "total": {
+          "area_mm2": 59897.167271094746,
+          "edges": 6624,
+          "faces": 2220,
+          "mass_g": 55.56226877900638,
+          "open_bodies_skipped": 0,
+          "vertices": 4416,
+          "volume_mm3": 43071.52618527626
+        }
+      },
+      "model": {
+        "coupon": null,
+        "design": {
+          "arc_radius_mm": 150,
+          "bed_x_mm": 256,
+          "bed_y_mm": 256,
+          "bed_z_mm": 256,
+          "bend_angle_deg": 90,
+          "bridge_thickness_mm": 0.6,
+          "clearance_mm": 0.25,
+          "engagement_mm": 2,
+          "heading_deg": 0,
+          "layer_mm": 0.2,
+          "length_mm": 420,
+          "mode": "flat",
+          "nozzle_mm": 0.4,
+          "origin_x_mm": 0,
+          "origin_y_mm": 0,
+          "origin_z_mm": 0,
+          "path": "straight",
+          "pitch_mm": 8,
+          "roll_deg": 0,
+          "split": true,
+          "tooth_count": null,
+          "tooth_depth_mm": 2,
+          "width_mm": 22
+        },
+        "id": "YZ-001",
+        "plugin_version": "0.1.0",
+        "strips": [
+          {
+            "body": "YZ-001 V1 P1 A",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "plate": 1,
+            "strip": 1,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P1 B",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              5,
+              6,
+              7,
+              8
+            ],
+            "plate": 1,
+            "strip": 2,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P1 C",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              9,
+              10,
+              11,
+              12
+            ],
+            "plate": 1,
+            "strip": 3,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P2 A",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              13,
+              14,
+              15,
+              16
+            ],
+            "plate": 2,
+            "strip": 1,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P2 B",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              17,
+              18,
+              19,
+              20
+            ],
+            "plate": 2,
+            "strip": 2,
+            "variant": 1
+          },
+          {
+            "body": "YZ-001 V1 P2 C",
+            "bridge_thickness_mm": 0.6,
+            "clearance_mm": 0.25,
+            "feature_ids": [
+              21,
+              22,
+              23,
+              24
+            ],
+            "plate": 2,
+            "strip": 3,
+            "variant": 1
+          }
+        ]
+      },
+      "plans": [
+        {
+          "actual_pitch_mm": 8.076923076923077,
+          "centreline_length_mm": 420,
+          "expected_bodies": 6,
+          "tiles": [
+            {
+              "first_tooth": 0,
+              "length_mm": 210,
+              "tooth_count": 26
+            },
+            {
+              "first_tooth": 26,
+              "length_mm": 210,
+              "tooth_count": 26
+            }
+          ],
+          "tooth_count": 52,
+          "warnings": [
+            "Experimental tooth profile. Measure fit and bridge fatigue on a printed coupon.",
+            "Many teeth. CAD recomputation and live preview can take longer.",
+            "Tiles have plain cut ends. A joining fixture is required for an assembled long strip.",
+            "Each tile is a separate build plate. Export its three named strips together."
+          ]
+        }
+      ]
+    }
+  }
+}
