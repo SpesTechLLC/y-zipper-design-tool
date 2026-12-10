@@ -14,9 +14,14 @@ pub const RISE: f64 = TOOTH_AXIAL + AXIAL_GAP;
 pub const BALL_RADIUS: f64 = 1.2;
 pub const SOCKET_RADIUS: f64 = 1.5;
 pub const BALL_X: f64 = TOOTH_AXIAL - 0.15;
-pub const GROOVE_HALF_WIDTH: f64 = 2.2;
-pub const GROOVE_DEPTH: f64 = 0.72;
-pub const BRIDGE_WIDTH: f64 = 6.4;
+pub const GROOVE_DEPTH: f64 = 0.8;
+pub const GROOVE_HALF_WIDTH: f64 = 1.2;
+pub const GROOVE_ROOF_HALF_WIDTH: f64 = 0.35;
+pub const BRIDGE_WIDTH: f64 = 5.2;
+pub const GROOVE_CENTERS: [f64; 2] = [
+    -BRIDGE_WIDTH / 2.0 - GROOVE_HALF_WIDTH,
+    BRIDGE_WIDTH / 2.0 + GROOVE_HALF_WIDTH,
+];
 pub const ROW_SPACING: f64 = 30.0;
 
 const ROOT_3: f64 = 1.732_050_807_568_877_2;
@@ -133,41 +138,49 @@ pub fn flange(apothem: f64, corner_clip: f64) -> [[f64; 2]; 6] {
     })
 }
 
-pub fn converger_passage(z: f64, clearance: f64) -> [[f64; 2]; 18] {
+fn guide_keys(outer: f64, rail: f64, clearance: f64) -> [[f64; 2]; 8] {
+    let tip = rail - GROOVE_DEPTH + clearance;
+    std::array::from_fn(|i| {
+        let center = GROOVE_CENTERS[i / 4];
+        match i % 4 {
+            0 => [outer, center - 0.75],
+            1 => [tip, center - 0.35],
+            2 => [tip, center + 0.35],
+            _ => [outer, center + 0.75],
+        }
+    })
+}
+
+pub fn converger_passage(z: f64, clearance: f64) -> [[f64; 2]; 30] {
     // The adjacent tooth tips project past a face near the corners. Preserve
     // their clearance independently of the narrow running key at face centre.
     let r = rail_apothem(z) + 0.85 + clearance;
     let u = ROOT_3 * r - (2.0 + 0.74 * z);
-    let key = rail_apothem(z) - GROOVE_DEPTH + clearance;
-    let a = GROOVE_HALF_WIDTH - 0.35;
-    let stations = [
-        [r, -u],
-        [r, -a],
-        [key, -a + 0.35],
-        [key, a - 0.35],
-        [r, a],
-        [r, u],
-    ];
+    let [a, b, c, d, e, f, g, h] = guide_keys(r, rail_apothem(z), clearance);
+    let stations = [[r, -u], a, b, c, d, e, f, g, h, [r, u]];
     std::array::from_fn(|i| {
         let [radial, across] = stations[i % stations.len()];
         face_point(i / stations.len(), radial, across)
     })
 }
 
-pub fn separator_channel(face: usize, z: f64, clearance: f64) -> [[f64; 2]; 8] {
+pub fn separator_channel(face: usize, z: f64, clearance: f64) -> [[f64; 2]; 12] {
     let r = rail_apothem(z);
     let outside = r + clearance;
     let inside = r - WALL - clearance;
     let u = HALF_WIDTH + clearance;
-    let a = GROOVE_HALF_WIDTH - 0.35;
-    let key = r - GROOVE_DEPTH + clearance;
+    let [a, b, c, d, e, f, g, h] = guide_keys(outside, r, clearance);
     [
         [inside, -u],
         [outside, -u],
-        [outside, -a],
-        [key, -a + 0.35],
-        [key, a - 0.35],
-        [outside, a],
+        a,
+        b,
+        c,
+        d,
+        e,
+        f,
+        g,
+        h,
         [outside, u],
         [inside, u],
     ]

@@ -18,6 +18,8 @@ Y-Zipper Direct uses cluster 621–623's placement of a repeated tooth between t
 
 Figure 4 supplies the two-part slider architecture. The separator has a spreading ramp and three rail outlets. The converger has a narrowing passage with a key for each rail's guide groove. Three pins engage the curved tracks in the converger flange. The ramp, bayonet dimensions and running clearance are reconstructed from the mechanism. Physical fit and interchangeability with the author's MakerWorld parts require print tests.
 
+In v0.4.1, two shallow guide grooves flank the continuous first-layer bridge. The slider has matching guide keys. The converger's open head tracks and the separator's tapered pin shoulders reduce overhangs in the print layout.
+
 ## Earlier SolidCraft design
 
 The first implementation uses three flat faces at 120 degrees and an alternating pair of chamfered lobes on each tooth. The recessed edge clears the adjacent tongue analytically for straight sections. A narrower continuous bridge connects the teeth. The flat version preserves the SolidCraft tooth profiles and flips the plate over its long axis onto the print bed. The split layout cuts only between whole pitches. The tooth, bridge, guide and split interfaces differ from the upstream mechanism. Physical fit, stiffness, slider compatibility and matching upstream dimensions remain unverified.

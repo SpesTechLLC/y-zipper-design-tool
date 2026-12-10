@@ -1,5 +1,18 @@
 # Validation
 
+## v0.4.1 print-oriented geometry on Windows
+
+The direct MCP test checks for material between teeth at first-layer height, three closed rail bodies in both layouts, the swept slider passages, and the insertion, rotation and axial capture of the lock. The 3MF round trips produced three closed rail meshes and two closed slider meshes.
+
+Both revisions were sliced in Bambu Studio using the A1 0.4 mm nozzle and 0.20 mm Standard profiles. The 63.58 mm rails used the same TPU profile, and both slider modules used the same PLA profile.
+
+| Test plate | Estimated bridge toolpath time, v0.4.0 | Estimated bridge toolpath time, v0.4.1 |
+| --- | ---: | ---: |
+| Three rails, 63.58 mm each | 105 s | 32 s |
+| Separator and converger | 237 s | 209 s |
+
+Bambu Studio reported no slice warnings for either v0.4.1 plate. As a reference, the imported 94.82 mm MakerWorld strips had no reported bridge toolpaths, and the two MakerWorld slider modules totalled 67 s on separate plates. Their dimensions and architecture differ from the direct model. These times are slicer estimates. Physical fit and print quality remain unverified.
+
 ## v0.4.0 direct generation on Windows
 
 SolidCraft CLI 0.58.0 validated the package and ran its plugin cases. The native MCP test checked three closed solids in both rail layouts and two closed solids for the slider. It checked the three pairs of interlocked rails and used swept rail envelopes to check six passage pairs. Sampled insertion and rotation positions produced no volumetric interference. In the locked position, lifting the separator 0.8 mm produced interference at the mechanical capture.

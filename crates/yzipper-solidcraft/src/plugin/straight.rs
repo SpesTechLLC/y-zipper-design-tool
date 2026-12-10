@@ -78,13 +78,7 @@ pub(super) fn rails(params: Value) -> Result<Value, PluginError> {
             }),
         )?;
     }
-    box_feature(
-        &format!("{tooth} guide groove"),
-        [x - 1.0, y - GROOVE_HALF_WIDTH, -0.2],
-        [PITCH + 2.0, 2.0 * GROOVE_HALF_WIDTH, GROOVE_DEPTH + 0.2],
-        "cut",
-        &tooth,
-    )?;
+    bed_guides(&tooth, x, y)?;
 
     let tooth_pattern = format!("{label} tooth {{i}}");
     feature(
@@ -96,7 +90,7 @@ pub(super) fn rails(params: Value) -> Result<Value, PluginError> {
     )?;
     box_feature(
         &format!("{body} flexible bridge"),
-        [x + first, y - BRIDGE_WIDTH / 2.0, GROOVE_DEPTH],
+        [x + first, y - BRIDGE_WIDTH / 2.0, 0.0],
         [last - first, BRIDGE_WIDTH, rail.bridge_thickness_mm],
         "new",
         &body,
@@ -130,6 +124,35 @@ pub(super) fn rails(params: Value) -> Result<Value, PluginError> {
     let bodies = (1..=3).map(|i| format!("{label} {i}")).collect::<Vec<_>>();
     let measurement = checked_bodies(&bodies)?;
     Ok(json!({"bodies": bodies, "length_mm": rail.length(), "measurement": measurement}))
+}
+
+// Roofs slope inward over the two shallow guides. The solid centre between
+// them is flush with the flexible bridge, which can start on the first layer.
+fn bed_guides(body: &str, x: f64, y: f64) -> Result<(), PluginError> {
+    let plane = Plane {
+        origin: [x - 1.0, y, 0.0],
+        along: [0.0, 1.0, 0.0],
+        across: [0.0, 0.0, 1.0],
+        depth_sign: 1.0,
+    };
+    for (i, center) in GROOVE_CENTERS.into_iter().enumerate() {
+        let name = format!("{body} guide groove {}", i + 1);
+        let points = [
+            [center - GROOVE_HALF_WIDTH - 0.2, -0.2],
+            [center + GROOVE_HALF_WIDTH + 0.2, -0.2],
+            [center + GROOVE_ROOF_HALF_WIDTH, GROOVE_DEPTH],
+            [center - GROOVE_ROOF_HALF_WIDTH, GROOVE_DEPTH],
+        ];
+        let sketch = profile(&plane, &format!("{name} profile"), points, None)?;
+        feature(
+            "solid.extrude",
+            json!({
+                "sketch": sketch, "distance": PITCH + 2.0, "name": name,
+                "operation": "cut", "targets": [body]
+            }),
+        )?;
+    }
+    Ok(())
 }
 
 fn tooth_blank(body: &str, origin: [f64; 3]) -> Result<(), PluginError> {
@@ -286,18 +309,19 @@ fn converger(body: &str, center: [f64; 2], clearance: f64) -> Result<(), PluginE
         top: MOUTH_Z,
     };
     let shoulder = flange(26.0, 7.0);
+    let lip = HEAD_TOP + 0.32;
     bed.extrude(
         body,
         &format!("{body} locking flange"),
         "new",
-        [9.0, MOUTH_Z],
+        [lip, MOUTH_Z],
         shoulder,
     )?;
     bed.loft(
         body,
         &format!("{body} flared shell"),
         "join",
-        [(0.0, flange(12.1, 2.2)), (9.2, shoulder)],
+        [(0.0, flange(12.1, 2.2)), (lip + 0.2, shoulder)],
     )?;
     let apron = [-0.2, MOUTH_Z + 0.2];
     bed.loft(
@@ -316,21 +340,21 @@ fn converger(body: &str, center: [f64; 2], clearance: f64) -> Result<(), PluginE
             &format!("{name} entry"),
             "cut",
             pin_center(i, -LOCK_TURN),
-            [HEAD_BOTTOM - clearance, MOUTH_Z + 0.2],
+            [0.0, MOUTH_Z + 0.2],
             head,
         )?;
         bed.extrude(
             body,
             &format!("{name} stem track"),
             "cut",
-            [HEAD_TOP + clearance, MOUTH_Z + 0.2],
+            [lip, MOUTH_Z + 0.2],
             lock_slot(i, stem),
         )?;
         bed.extrude(
             body,
-            &format!("{name} captive head track"),
+            &format!("{name} open head track"),
             "cut",
-            [HEAD_BOTTOM - clearance, HEAD_TOP + clearance + 0.02],
+            [0.0, lip + 0.02],
             lock_slot(i, head),
         )?;
     }
@@ -364,6 +388,8 @@ fn separator(body: &str, center: [f64; 2], clearance: f64) -> Result<(), PluginE
         )?;
         let xy = pin_center(i, 0.0);
         let name = format!("{body} lock pin {}", i + 1);
+        let taper_start = HEAD_TOP + 0.04;
+        let taper_end = taper_start - (HEAD_RADIUS - STEM_RADIUS);
         bed.cylinder(
             body,
             &format!("{name} stem"),
@@ -372,12 +398,21 @@ fn separator(body: &str, center: [f64; 2], clearance: f64) -> Result<(), PluginE
             [HEAD_TOP - 0.1, MOUTH_Z + 0.25],
             STEM_RADIUS,
         )?;
+        feature(
+            "solid.cone",
+            json!({
+                "name": format!("{name} self-supporting shoulder"),
+                "base": bed.point(xy, taper_start), "height": taper_start - taper_end,
+                "radius": STEM_RADIUS, "top_radius": HEAD_RADIUS,
+                "operation": "join", "targets": [body]
+            }),
+        )?;
         bed.cylinder(
             body,
             &format!("{name} head"),
             "join",
             xy,
-            [HEAD_BOTTOM, HEAD_TOP],
+            [HEAD_BOTTOM, taper_end + 0.03],
             HEAD_RADIUS,
         )?;
     }

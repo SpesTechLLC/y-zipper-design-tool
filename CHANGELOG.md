@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.1 · Print-oriented geometry
+
+- Moved the flexible rail bridge down to the first layer and cut two shallow, sloped grooves alongside it.
+- Matched the separator and converger guides to the new grooves, opened the head tracks on the converger, and tapered the pin shoulders on the separator.
+- Replaced the rendered README animation with the actual SolidCraft generation workflow.
+
 ## v0.4.0 · Direct generation review build
 
 - Added source-free generation of three straight rails with wave teeth, spherical seats, flexible bridges and guide grooves.

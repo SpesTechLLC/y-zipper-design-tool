@@ -356,6 +356,17 @@ async function verifyDirect() {
     assert(body.closed);
     assert(Math.abs(body.bbox.max[0] - body.bbox.min[0] - plan.length_mm) < 0.01);
   }
+  // Probe the middle of the gap between the first two teeth at first-layer
+  // height. The continuous bridge must touch the bed between teeth.
+  const firstRail = rails.measurement.bodies[0];
+  const [x, y] = firstRail.bbox.min;
+  const centre = (y + firstRail.bbox.max[1]) / 2;
+  const probe = "First-layer bridge probe";
+  await command("solid.box", {
+    corner: [x + 7.7, centre - 0.25, 0.1], length: 0.4, width: 0.5, height: 0.1, body_name: probe,
+  });
+  assert.equal((await command("inspect.interference", { bodies: [probe], against: [firstRail.name] })).count, 1);
+  await command("edit.undo");
   await directRoundTrip("straight-rails-8-teeth", 3);
 
   await command("file.new");
@@ -384,7 +395,7 @@ async function verifyDirect() {
   await command("solid.move", { bodies: [upper], matrix: transform(175, 16.2), name: "Locked slider" });
   if (samples) await command("file.save", { path: join(samples, "locking-slider-assembled.sc") });
   await verifyDirectPassage(slider.bodies);
-  await command("solid.move", { bodies: [upper], translate: [0, 0, 0.8], name: "Check captured head" });
+  await command("solid.move", { bodies: [upper], translate: [0, 0, 1.0], name: "Check captured head" });
   assert.equal((await command("inspect.interference", { bodies: [lower], against: [upper] })).count, 1);
 
   console.log("Direct MCP passed: flat and closed rails, bayonet insertion/rotation/retention, three rail passages and SC/3MF round trips.");
@@ -421,9 +432,11 @@ async function verifyDirectPassage(modules) {
     for (const z of [0, 16.2]) {
       const r = 8.1 + 0.82 * z;
       const u = 11.98;
+      const grooves = [-3.8, 3.8].flatMap((v) => [
+        [r, v - 1.2], [r - 0.8, v - 0.35], [r - 0.8, v + 0.35], [r, v + 1.2],
+      ]);
       const points = [
-        [r - 4.8, -u], [r, -u], [r, -2.2], [r - 0.72, -2.2],
-        [r - 0.72, 2.2], [r, 2.2], [r, u], [r - 4.8, u],
+        [r - 4.8, -u], [r, -u], ...grooves, [r, u], [r - 4.8, u],
       ].map(([d, v]) => [d * Math.cos(angle) - v * Math.sin(angle), d * Math.sin(angle) + v * Math.cos(angle)]);
       const plane = { origin: [0, 0, z], x_dir: [1, 0, 0], y_dir: [0, 1, 0] };
       const { sketch } = await command("sketch.create", { plane, name: `${body} profile at ${z} mm` });

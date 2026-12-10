@@ -1,7 +1,7 @@
 {
   "id": "y-zipper-direct",
   "name": "Y-Zipper Direct for SolidCraft",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Generate straight Y-Zipper rails and a two-part locking slider as native SolidCraft solids.",
   "capabilities": [
     "commands@0.2",
@@ -33,7 +33,8 @@
       "solid.pattern.circular",
       "solid.combine",
       "solid.loft",
-      "solid.cylinder"
+      "solid.cylinder",
+      "solid.cone"
     ],
     "entries": [
       {
