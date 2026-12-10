@@ -1,0 +1,27 @@
+{
+  "presets": [
+    {
+      "name": "straight",
+      "design": {}
+    },
+    {
+      "name": "flat",
+      "design": {
+        "mode": "flat"
+      }
+    },
+    {
+      "name": "long_split",
+      "design": {
+        "mode": "flat",
+        "length_mm": 600,
+        "split": true
+      }
+    }
+  ],
+  "coupons": [
+    "fit",
+    "clearance",
+    "bridge"
+  ]
+}

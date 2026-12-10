@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Y-Zipper design v0.1.0",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "type": "string",
+      "title": "Output",
+      "description": "Zipped assembly or separate flat strips on virtual build plates.",
+      "enum": [
+        "zipped",
+        "flat"
+      ],
+      "default": "zipped"
+    },
+    "length_mm": {
+      "type": "number",
+      "title": "Length",
+      "description": "Full strip length before optional splitting.",
+      "unit": "mm",
+      "minimum": 8,
+      "maximum": 1500,
+      "default": 100
+    },
+    "width_mm": {
+      "type": "number",
+      "title": "Cross-section side",
+      "description": "Nominal outer width of one of the three triangle faces.",
+      "unit": "mm",
+      "minimum": 8,
+      "maximum": 100,
+      "default": 22
+    },
+    "pitch_mm": {
+      "type": "number",
+      "title": "Nominal tooth pitch",
+      "description": "Rounded down to a whole count, then redistributed over the full length.",
+      "unit": "mm",
+      "minimum": 3,
+      "maximum": 50,
+      "default": 8
+    },
+    "tooth_count": {
+      "type": "integer",
+      "title": "Tooth count override",
+      "description": "Optional count per strip. When set, takes precedence over nominal pitch.",
+      "minimum": 2,
+      "maximum": 96
+    },
+    "tooth_depth_mm": {
+      "type": "number",
+      "title": "Tooth depth",
+      "description": "Total tooth thickness toward the centre of the zipped section.",
+      "unit": "mm",
+      "minimum": 0.8,
+      "maximum": 10,
+      "default": 2
+    },
+    "bridge_thickness_mm": {
+      "type": "number",
+      "title": "Bridge thickness",
+      "description": "Thickness of the narrow continuous web below the teeth.",
+      "unit": "mm",
+      "minimum": 0.2,
+      "maximum": 5,
+      "default": 0.6
+    },
+    "clearance_mm": {
+      "type": "number",
+      "title": "Clearance",
+      "description": "Axial separation and minimum inset at the recessed edge.",
+      "unit": "mm",
+      "minimum": 0.05,
+      "maximum": 1,
+      "default": 0.25
+    },
+    "engagement_mm": {
+      "type": "number",
+      "title": "Edge recess",
+      "description": "Minimum transverse setback of the retracted tooth edge.",
+      "unit": "mm",
+      "minimum": 0.5,
+      "maximum": 10,
+      "default": 2
+    },
+    "origin_x_mm": {
+      "type": "number",
+      "title": "Start X",
+      "description": "Zipped centreline origin in world coordinates.",
+      "unit": "mm",
+      "minimum": -100000,
+      "maximum": 100000,
+      "default": 0
+    },
+    "origin_y_mm": {
+      "type": "number",
+      "title": "Start Y",
+      "description": "Zipped centreline origin in world coordinates.",
+      "unit": "mm",
+      "minimum": -100000,
+      "maximum": 100000,
+      "default": 0
+    },
+    "origin_z_mm": {
+      "type": "number",
+      "title": "Start Z",
+      "description": "Zipped centreline origin in world coordinates.",
+      "unit": "mm",
+      "minimum": -100000,
+      "maximum": 100000,
+      "default": 0
+    },
+    "heading_deg": {
+      "type": "number",
+      "title": "Heading",
+      "description": "Counterclockwise angle from +X in the world XY plane.",
+      "unit": "deg",
+      "minimum": -360,
+      "maximum": 360,
+      "default": 0
+    },
+    "roll_deg": {
+      "type": "number",
+      "title": "Initial roll",
+      "description": "Rotation of the cross section about the zipper axis.",
+      "unit": "deg",
+      "minimum": -360,
+      "maximum": 360,
+      "default": 0
+    },
+    "bed_x_mm": {
+      "type": "number",
+      "title": "Build plate X",
+      "description": "Available X travel for flat strips.",
+      "unit": "mm",
+      "minimum": 20,
+      "maximum": 2000,
+      "default": 256
+    },
+    "bed_y_mm": {
+      "type": "number",
+      "title": "Build plate Y",
+      "description": "Available Y travel for all three rows on each flat plate.",
+      "unit": "mm",
+      "minimum": 20,
+      "maximum": 2000,
+      "default": 256
+    },
+    "bed_z_mm": {
+      "type": "number",
+      "title": "Build volume Z",
+      "description": "Available Z height for flat strips.",
+      "unit": "mm",
+      "minimum": 20,
+      "maximum": 2000,
+      "default": 256
+    },
+    "nozzle_mm": {
+      "type": "number",
+      "title": "Nozzle diameter",
+      "description": "Used to check minimum bridge width.",
+      "unit": "mm",
+      "minimum": 0.15,
+      "maximum": 2,
+      "default": 0.4
+    },
+    "layer_mm": {
+      "type": "number",
+      "title": "Layer height",
+      "description": "Used to check bridge and tooth thickness.",
+      "unit": "mm",
+      "minimum": 0.05,
+      "maximum": 1,
+      "default": 0.2
+    },
+    "split": {
+      "type": "boolean",
+      "title": "Split at whole pitches",
+      "description": "Allow plain-end tiles when the flat strips exceed the X dimension.",
+      "default": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+{
+  "entry": "generate",
+  "expect": {
+    "reply": {
+      "result": {
+        "model": {
+          "id": "YZ-001"
+        },
+        "interference": {
+          "count": 0
+        }
+      }
+    },
+    "model": {
+      "body_count": 3
+    }
+  }
+}

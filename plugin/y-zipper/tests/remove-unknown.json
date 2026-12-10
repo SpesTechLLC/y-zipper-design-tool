@@ -1,0 +1,10 @@
+{
+  "entry": "remove",
+  "params": {
+    "model_id": "YZ-999"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "list-models"
+  }
+}

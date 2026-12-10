@@ -1,0 +1,13 @@
+{
+  "entry": "list-models",
+  "expect": {
+    "reply": {
+      "result": {
+        "models": []
+      }
+    },
+    "model": {
+      "body_count": 0
+    }
+  }
+}

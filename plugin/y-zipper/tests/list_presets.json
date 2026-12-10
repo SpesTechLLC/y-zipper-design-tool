@@ -1,0 +1,14 @@
+{
+  "entry": "list-presets",
+  "expect": {
+    "reply": {
+      "result": {
+        "coupons": [
+          "fit",
+          "clearance",
+          "bridge"
+        ]
+      }
+    }
+  }
+}

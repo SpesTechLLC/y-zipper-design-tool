@@ -1,0 +1,13 @@
+{
+  "entry": "generate",
+  "params": {
+    "mode": "flat",
+    "length_mm": 420,
+    "split": true
+  },
+  "expect": {
+    "model": {
+      "body_count": 6
+    }
+  }
+}

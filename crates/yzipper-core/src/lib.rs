@@ -87,11 +87,17 @@ pub fn coupon_designs(coupon: Coupon) -> Vec<Design> {
         Coupon::Fit => vec![flat],
         Coupon::Clearance => [0.15, 0.20, 0.25, 0.30]
             .into_iter()
-            .map(|clearance_mm| Design { clearance_mm, ..flat.clone() })
+            .map(|clearance_mm| Design {
+                clearance_mm,
+                ..flat.clone()
+            })
             .collect(),
         Coupon::Bridge => [0.4, 0.6, 0.8]
             .into_iter()
-            .map(|bridge_thickness_mm| Design { bridge_thickness_mm, ..flat.clone() })
+            .map(|bridge_thickness_mm| Design {
+                bridge_thickness_mm,
+                ..flat.clone()
+            })
             .collect(),
     }
 }
@@ -103,14 +109,20 @@ pub struct Invalid {
 }
 
 fn invalid(field: &'static str, reason: impl Into<String>) -> Invalid {
-    Invalid { field, reason: reason.into() }
+    Invalid {
+        field,
+        reason: reason.into(),
+    }
 }
 
 fn range(field: &'static str, value: f64, min: f64, max: f64, unit: &str) -> Result<(), Invalid> {
     if (min..=max).contains(&value) {
         return Ok(());
     }
-    Err(invalid(field, format!("Use a finite value between {min} and {max} {unit}.")))
+    Err(invalid(
+        field,
+        format!("Use a finite value between {min} and {max} {unit}."),
+    ))
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize)]
@@ -144,7 +156,13 @@ impl Design {
             ("width_mm", self.width_mm, 8.0, 100.0, "mm"),
             ("pitch_mm", self.pitch_mm, 3.0, 50.0, "mm"),
             ("tooth_depth_mm", self.tooth_depth_mm, 0.8, 10.0, "mm"),
-            ("bridge_thickness_mm", self.bridge_thickness_mm, 0.2, 5.0, "mm"),
+            (
+                "bridge_thickness_mm",
+                self.bridge_thickness_mm,
+                0.2,
+                5.0,
+                "mm",
+            ),
             ("clearance_mm", self.clearance_mm, 0.05, 1.0, "mm"),
             ("engagement_mm", self.engagement_mm, 0.5, 10.0, "mm"),
             ("origin_x_mm", self.origin_x_mm, -1.0e5, 1.0e5, "mm"),
@@ -162,38 +180,55 @@ impl Design {
             range(field, value, min, max, unit)?;
         }
 
-        let tooth_count = self.tooth_count.unwrap_or((self.length_mm / self.pitch_mm).floor() as u32);
+        let tooth_count = self
+            .tooth_count
+            .unwrap_or((self.length_mm / self.pitch_mm).floor() as u32);
         if !(2..=MAX_TEETH).contains(&tooth_count) {
             return Err(invalid(
                 "tooth_count",
-                format!("Use 2–{MAX_TEETH} teeth per strip. Adjust length or pitch, or specify a count."),
+                format!(
+                    "Use 2–{MAX_TEETH} teeth per strip. Adjust length or pitch, or specify a count."
+                ),
             ));
         }
         let pitch = self.length_mm / f64::from(tooth_count);
         range("actual_pitch_mm", pitch, 3.0, 50.0, "mm")?;
         if self.clearance_mm * 8.0 >= pitch {
-            return Err(invalid("clearance_mm", "Use less than one eighth of the actual pitch."));
+            return Err(invalid(
+                "clearance_mm",
+                "Use less than one eighth of the actual pitch.",
+            ));
         }
         if self.bridge_thickness_mm >= self.tooth_depth_mm {
-            return Err(invalid("bridge_thickness_mm", "Make the bridge thinner than the teeth."));
+            return Err(invalid(
+                "bridge_thickness_mm",
+                "Make the bridge thinner than the teeth.",
+            ));
         }
         if self.bridge_thickness_mm < self.layer_mm || self.tooth_depth_mm < 2.0 * self.layer_mm {
-            return Err(invalid("layer_mm", "Use at least one layer for the bridge and two for each tooth."));
+            return Err(invalid(
+                "layer_mm",
+                "Use at least one layer for the bridge and two for each tooth.",
+            ));
         }
 
         // For adjacent 120-degree faces, the first overlap of two depth bands is
         // sqrt(3) * depth inward from the nominal side edge. The retracted edge
         // stays outside that overlap even at maximum tooth depth.
         let long_half = self.width_mm / 2.0;
-        let short_half = long_half - self.engagement_mm.max(SQRT_3 * self.tooth_depth_mm)
-            - self.clearance_mm;
+        let short_half =
+            long_half - self.engagement_mm.max(SQRT_3 * self.tooth_depth_mm) - self.clearance_mm;
         let bridge_half = (short_half * 0.60).min(self.width_mm * 0.20);
         if bridge_half < self.nozzle_mm || self.tooth_depth_mm - self.bridge_thickness_mm < 0.2 {
-            return Err(invalid("width_mm", "Increase section width or reduce tooth depth/engagement to leave two nozzle widths at the bridge and 0.2 mm above it."));
+            return Err(invalid(
+                "width_mm",
+                "Increase section width or reduce tooth depth/engagement to leave two nozzle widths at the bridge and 0.2 mm above it.",
+            ));
         }
 
         let tiles = self.tiles(tooth_count, pitch)?;
-        let mut warnings = vec!["Experimental tooth profile. Measure fit and bridge fatigue on a printed coupon."];
+        let mut warnings =
+            vec!["Experimental tooth profile. Measure fit and bridge fatigue on a printed coupon."];
         if tooth_count >= 32 {
             warnings.push("Many teeth. CAD recomputation and live preview can take longer.");
         }
@@ -201,7 +236,9 @@ impl Design {
             warnings.push("Tiles have plain cut ends. A joining fixture is required for an assembled long strip.");
         }
         if self.mode == Mode::Flat {
-            warnings.push("Each tile is a separate build plate. Export its three named strips together.");
+            warnings.push(
+                "Each tile is a separate build plate. Export its three named strips together.",
+            );
         }
         Ok(Plan {
             tooth_count,
@@ -217,10 +254,14 @@ impl Design {
     }
 
     fn tiles(&self, count: u32, pitch: f64) -> Result<Vec<Tile>, Invalid> {
-        if self.mode == Mode::Flat && (self.width_mm * 3.0 + 4.0 * ROW_GAP > self.bed_y_mm
-            || self.tooth_depth_mm > self.bed_z_mm)
+        if self.mode == Mode::Flat
+            && (self.width_mm * 3.0 + 4.0 * ROW_GAP > self.bed_y_mm
+                || self.tooth_depth_mm > self.bed_z_mm)
         {
-            return Err(invalid("bed_y_mm", "Allow room for three strip rows, their margins and the tooth height."));
+            return Err(invalid(
+                "bed_y_mm",
+                "Allow room for three strip rows, their margins and the tooth height.",
+            ));
         }
         let capacity = if self.mode == Mode::Flat {
             ((self.bed_x_mm - 2.0 * ROW_GAP) / pitch + 1.0e-9).floor() as u32
@@ -228,14 +269,23 @@ impl Design {
             count
         };
         if capacity < count && !self.split {
-            return Err(invalid("bed_x_mm", "Select split, reduce length, or increase the bed's X dimension."));
+            return Err(invalid(
+                "bed_x_mm",
+                "Select split, reduce length, or increase the bed's X dimension.",
+            ));
         }
         if capacity < 2 {
-            return Err(invalid("bed_x_mm", "Allow at least two pitches and the end margins on each plate."));
+            return Err(invalid(
+                "bed_x_mm",
+                "Allow at least two pitches and the end margins on each plate.",
+            ));
         }
         let plate_count = count.div_ceil(capacity);
         if plate_count > MAX_TILES {
-            return Err(invalid("bed_x_mm", format!("Use at most {MAX_TILES} build plates per design.")));
+            return Err(invalid(
+                "bed_x_mm",
+                format!("Use at most {MAX_TILES} build plates per design."),
+            ));
         }
         let mut next = 0;
         let mut tiles = Vec::with_capacity(plate_count as usize);
@@ -254,17 +304,25 @@ impl Design {
     pub fn plane(&self, strip: u32, tile: u32, layout_y: f64) -> Plane {
         if self.mode == Mode::Flat {
             return Plane {
-                origin: [ROW_GAP, layout_y + ROW_GAP + self.width_mm / 2.0
-                    + f64::from(strip) * (self.width_mm + ROW_GAP)
-                    + f64::from(tile) * (self.bed_y_mm + ROW_GAP), 0.0],
+                origin: [
+                    ROW_GAP,
+                    layout_y
+                        + ROW_GAP
+                        + self.width_mm / 2.0
+                        + f64::from(strip) * (self.width_mm + ROW_GAP)
+                        + f64::from(tile) * (self.bed_y_mm + ROW_GAP),
+                    0.0,
+                ],
                 along: [1.0, 0.0, 0.0],
-                across: [0.0, 1.0, 0.0],
-                depth_sign: 1.0,
+                across: [0.0, -1.0, 0.0],
+                depth_sign: -1.0,
             };
         }
 
         let (sin_h, cos_h) = self.heading_deg.to_radians().sin_cos();
-        let (sin_r, cos_r) = (self.roll_deg + 120.0 * f64::from(strip)).to_radians().sin_cos();
+        let (sin_r, cos_r) = (self.roll_deg + 120.0 * f64::from(strip))
+            .to_radians()
+            .sin_cos();
         let apothem = self.width_mm / (2.0 * SQRT_3);
         Plane {
             origin: [
@@ -290,14 +348,16 @@ pub struct Plane {
 impl Plan {
     pub fn bridge(&self, tile: Tile) -> [[f64; 2]; 4] {
         [
-            [0.0, -self.bridge_half], [tile.length_mm, -self.bridge_half],
-            [tile.length_mm, self.bridge_half], [0.0, self.bridge_half],
+            [0.0, -self.bridge_half],
+            [tile.length_mm, -self.bridge_half],
+            [tile.length_mm, self.bridge_half],
+            [0.0, self.bridge_half],
         ]
     }
 
     /// An alternating pair of chamfered edge lobes. Adjacent strips have
     /// opposite lobe phases at a common seam because the sides are cyclic.
-    pub fn teeth(&self, tile: Tile) -> impl Iterator<Item = [[f64; 2]; 12]> {
+    pub fn teeth(&self, tile: Tile) -> impl Iterator<Item = [[f64; 2]; 10]> {
         (0..tile.tooth_count).map(|i| {
             let x = self.actual_pitch_mm * f64::from(i);
             let a = x + self.clearance / 2.0;
@@ -307,12 +367,16 @@ impl Plan {
             let l = self.long_half;
             let s = self.short_half;
             [
-                [a, -s], [a + h, -l], [c - self.clearance / 2.0 - h, -l],
-                [c - self.clearance / 2.0, -s], [b, -s], [b, s],
-                [b - h, l], [c + self.clearance / 2.0 + h, l],
-                [c + self.clearance / 2.0, s], [a, s],
-                // The two shoulder points split the axial sides for consistent topology.
-                [a, s * 0.5], [a, -s * 0.5],
+                [a, -s],
+                [a + h, -l],
+                [c - self.clearance / 2.0 - h, -l],
+                [c - self.clearance / 2.0, -s],
+                [b, -s],
+                [b, s],
+                [b - h, l],
+                [c + self.clearance / 2.0 + h, l],
+                [c + self.clearance / 2.0, s],
+                [a, s],
             ]
         })
     }
@@ -337,7 +401,12 @@ mod tests {
 
     #[test]
     fn flat_tiles_keep_every_tooth_and_fit_bed() {
-        let d = Design { length_mm: 600.0, split: true, mode: Mode::Flat, ..Design::default() };
+        let d = Design {
+            length_mm: 600.0,
+            split: true,
+            mode: Mode::Flat,
+            ..Design::default()
+        };
         let p = d.validate().unwrap();
         assert_eq!(p.tiles.len(), 3);
         let mut first = 0;
@@ -347,7 +416,9 @@ mod tests {
             first += tile.tooth_count;
         }
         assert_eq!(first, p.tooth_count);
-        assert!((p.tiles.iter().map(|tile| tile.length_mm).sum::<f64>() - d.length_mm).abs() < 1e-9);
+        assert!(
+            (p.tiles.iter().map(|tile| tile.length_mm).sum::<f64>() - d.length_mm).abs() < 1e-9
+        );
         assert!(Design { split: false, ..d }.validate().is_err());
     }
 
@@ -364,23 +435,63 @@ mod tests {
 
     #[test]
     fn placement_has_120_degree_spacing_and_flat_rows_do_not_overlap() {
-        let d = Design { heading_deg: 35.0, roll_deg: 10.0, ..Design::default() };
+        let d = Design {
+            heading_deg: 35.0,
+            roll_deg: 10.0,
+            ..Design::default()
+        };
         let a = d.plane(0, 0, 0.0);
         let b = d.plane(1, 0, 0.0);
-        let dot = |a: [f64; 3], b: [f64; 3]| -> f64 { a.iter().zip(b).map(|(x,y)| x*y).sum() };
+        let dot = |a: [f64; 3], b: [f64; 3]| -> f64 { a.iter().zip(b).map(|(x, y)| x * y).sum() };
         assert!(dot(a.along, a.across).abs() < 1e-12);
         assert!((dot(a.across, b.across) + 0.5).abs() < 1e-12);
-        let flat = Design { mode: Mode::Flat, ..d };
-        assert_eq!(flat.plane(1, 0, 0.0).origin[1] - flat.plane(0, 0, 0.0).origin[1], flat.width_mm + ROW_GAP);
+        let flat = Design {
+            mode: Mode::Flat,
+            ..d
+        };
+        assert_eq!(
+            flat.plane(1, 0, 0.0).origin[1] - flat.plane(0, 0, 0.0).origin[1],
+            flat.width_mm + ROW_GAP
+        );
     }
 
     #[test]
     fn rejects_bad_floats_and_nonmanufacturable_sections() {
         for length_mm in [f64::NAN, f64::INFINITY, -1.0, 1e20] {
-            assert!(Design { length_mm, ..Design::default() }.validate().is_err());
+            assert!(
+                Design {
+                    length_mm,
+                    ..Design::default()
+                }
+                .validate()
+                .is_err()
+            );
         }
-        assert!(Design { tooth_depth_mm: 6.0, width_mm: 10.0, ..Design::default() }.validate().is_err());
-        assert!(Design { bridge_thickness_mm: 2.0, ..Design::default() }.validate().is_err());
-        assert!(Design { mode: Mode::Flat, bed_y_mm: 55.0, ..Design::default() }.validate().is_err());
+        assert!(
+            Design {
+                tooth_depth_mm: 6.0,
+                width_mm: 10.0,
+                ..Design::default()
+            }
+            .validate()
+            .is_err()
+        );
+        assert!(
+            Design {
+                bridge_thickness_mm: 2.0,
+                ..Design::default()
+            }
+            .validate()
+            .is_err()
+        );
+        assert!(
+            Design {
+                mode: Mode::Flat,
+                bed_y_mm: 55.0,
+                ..Design::default()
+            }
+            .validate()
+            .is_err()
+        );
     }
 }

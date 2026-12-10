@@ -1,0 +1,11 @@
+{
+  "entry": "generate-test-piece",
+  "params": {
+    "kind": "clearance"
+  },
+  "expect": {
+    "model": {
+      "body_count": 12
+    }
+  }
+}
