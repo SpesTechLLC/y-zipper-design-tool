@@ -22,7 +22,20 @@ jobs:
         run: |
           rustup toolchain install 1.94.1 --profile minimal --component rustfmt --target wasm32-unknown-unknown
           rustup override set 1.94.1
-          cargo install wasm-tools --version 1.264.0 --locked
+      - name: Fetch pinned wasm-tools
+        shell: pwsh
+        run: |
+          $archive = 'wasm-tools-1.264.0-x86_64-windows.zip'
+          $download = Join-Path $env:RUNNER_TEMP $archive
+          Invoke-WebRequest "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.264.0/$archive" -OutFile $download
+          if ((Get-FileHash $download -Algorithm SHA256).Hash -ne '6426c58f28d0b835967e68a82f3b0d34e73371b5095df0c58d4b374731fc2d45') {
+            throw 'wasm-tools archive hash mismatch'
+          }
+          $tools = Join-Path $env:RUNNER_TEMP 'wasm-tools'
+          Expand-Archive -LiteralPath $download -DestinationPath $tools
+          $bin = (Get-ChildItem $tools -Recurse -Filter 'wasm-tools.exe' | Select-Object -First 1).DirectoryName
+          if (!$bin) { throw 'wasm-tools executable missing' }
+          Add-Content $env:GITHUB_PATH $bin
       - name: Fetch matching SolidCraft CLI
         shell: pwsh
         run: |
@@ -46,6 +59,8 @@ jobs:
           Add-Content $env:GITHUB_PATH $bin
       - name: Build, check and test actual package and MCP
         shell: pwsh
+        env:
+          YZIPPER_TEST_TMP: ${{ runner.temp }}
         run: ./scripts/build.ps1
       - name: Upload review package
         uses: actions/upload-artifact@v4

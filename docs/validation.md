@@ -4,7 +4,7 @@
 
 SolidCraft desktop and CLI 0.58.0 ran the v0.1.0 review package. The Rust workspace passed **6 unit tests**. `solidcraft-cli plugin check` accepted the component folder and the distribution ZIP. `solidcraft-cli plugin test plugin/y-zipper --require-cases` passed **15 cases** with zero skips.
 
-The native MCP stdio integration discovered all nine tools and inspected the schema, generated editable solids, checked interference, regenerated with the edit token, rejected a stale token, and verified Undo and Redo. It reopened a saved design, joined an extra feature using a standard CAD command, refused to replace the edited model, and preserved an unrelated box when removing the plugin model. The desktop GUI was used to preview, generate the default 100 mm model, change the section side from 22 mm to 30 mm, Undo once and save `.sc`. The saved GUI design was reloaded and its three closed bodies measured.
+The native MCP stdio integration discovered all nine tools and inspected the schema, generated editable solids, checked interference, regenerated with the edit token, rejected a stale token, and verified Undo and Redo. It regenerated an arc and verified rollback when another feature followed a generated sketch. It reopened a saved design, joined an extra feature using a standard CAD command, refused to replace the edited model, and preserved an unrelated box when removing the plugin model. The desktop GUI was used to preview, generate the default 100 mm model, change the section side from 22 mm to 30 mm, Undo once and save `.sc`. The saved GUI design was reloaded and its three closed bodies measured.
 
 | Sample | Closed bodies | Teeth per strip | Total volume (mm³) | MCP generation |
 | --- | ---: | ---: | ---: | ---: |

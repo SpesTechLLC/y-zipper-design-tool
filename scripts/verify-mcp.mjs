@@ -1,16 +1,17 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 
 const [archiveArg, sampleArg] = process.argv.slice(2);
 assert(archiveArg, "Usage: node scripts/verify-mcp.mjs ZIP [sample-output]");
-const archive = resolve(archiveArg);
-const scratch = await mkdtemp(join(tmpdir(), "yzipper-mcp-"));
-const samples = sampleArg ? resolve(sampleArg) : null;
-if (samples) await mkdir(samples, { recursive: true });
+const archive = await realpath(archiveArg);
+const scratchRoot = await realpath(process.env.YZIPPER_TEST_TMP || tmpdir());
+const scratch = await mkdtemp(join(scratchRoot, "yzipper-mcp-"));
+if (sampleArg) await mkdir(sampleArg, { recursive: true });
+const samples = sampleArg ? await realpath(sampleArg) : null;
 
 const child = spawn(process.env.SOLIDCRAFT_CLI || "solidcraft-cli", [
   "--plugins-dir", join(scratch, "plugins"),
@@ -178,9 +179,36 @@ async function exportSamples() {
   await writeFile(join(samples, "verification.json"), JSON.stringify(summary, null, 2) + "\n", { flag: "wx" });
 }
 
+async function additionalRollback() {
+  await command("file.new");
+  const crescent = await zipper("generate", { path: "arc", arc_radius_mm: 60, bend_angle_deg: -45, pitch_mm: 12 });
+  const id = crescent.model.id;
+  const curve = await zipper("regenerate", { model_id: id, bend_angle_deg: -50 });
+  assert.equal(curve.model.id, id);
+  assert.equal(curve.interference.count, 0);
+  assert.equal(curve.measurement.body_count, 3);
+  await command("file.new");
+  const assembled = await zipper("generate", { length_mm: 32 });
+  const strip = assembled.model.strips[0];
+  await command("solid.extrude", {
+    sketch: strip.feature_ids[0], distance: "1 mm", start_offset: "15 mm",
+    operation: "new", body_name: "Downstream linked solid", name: "Linked extrusion",
+  });
+  const before = await command("inspect.measure");
+  assert.equal(before.body_count, 4);
+  await zipper("regenerate", { model_id: assembled.model.id, width_mm: 30 }, /depend/i);
+  const after = await command("inspect.measure");
+  assert.equal(after.body_count, 4);
+  assert.equal(after.total.volume_mm3, before.total.volume_mm3);
+  assert(after.bodies.some(({name}) => name === "Downstream linked solid"));
+  assert.equal((await zipper("inspect", { model_id: assembled.model.id })).model.design.width_mm, 22);
+  console.log("Additional MCP passed: arc regeneration and rollback after attempted deletion of a dependent feature.");
+}
+
 try {
   const approval = await install();
   await lifecycle(approval);
+  await additionalRollback();
   if (samples) await exportSamples();
 } finally {
   child.stdin.end();
