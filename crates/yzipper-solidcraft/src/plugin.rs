@@ -2,7 +2,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
-use yzipper_core::{Coupon, Design, Invalid, Mode, Plan, Plane, ROW_GAP, VERSION, coupon_designs};
+use yzipper_core::{
+    Coupon, Design, Invalid, Mode, Path, Plan, Plane, ROW_GAP, VERSION, coupon_designs,
+};
 
 wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 use craft::plugin::types::{FieldFailure, PluginError};
@@ -53,7 +55,7 @@ impl Guest for Plugin {
                 "version": VERSION,
                 "units": {"length": "mm", "angle": "deg"},
                 "geometry": "Experimental three-sided alternating-lobe tooth",
-                "paths": ["straight"],
+                "paths": ["straight", "arc"],
                 "modes": ["zipped", "flat"],
                 "entries": ["describe", "validate", "generate", "inspect", "regenerate",
                     "list-presets", "generate-test-piece", "list-models", "remove"],
@@ -291,31 +293,35 @@ fn build_model(
                     plate + 1,
                     ["A", "B", "C"][strip as usize]
                 );
-                let bridge_sketch = profile(
-                    &plane,
-                    &format!("{body} bridge profile"),
-                    plan.bridge(tile),
-                    None,
-                )?;
-                let bridge_feature = extrude(
-                    &plane,
-                    bridge_sketch,
-                    design.bridge_thickness_mm,
-                    &body,
-                    false,
-                )?;
-                let tooth = plan
-                    .teeth(tile)
-                    .next()
-                    .ok_or_else(|| invalid("tooth_count", "Use at least one tooth per plate."))?;
-                let teeth_sketch = profile(
-                    &plane,
-                    &format!("{body} tooth profiles"),
-                    tooth,
-                    Some((tile.tooth_count, plan.actual_pitch_mm)),
-                )?;
-                let teeth_feature =
-                    extrude(&plane, teeth_sketch, design.tooth_depth_mm, &body, true)?;
+                let feature_ids = if design.path == Path::Arc {
+                    build_arc_strip(design, plan, strip, &body)?
+                } else {
+                    let bridge_sketch = profile(
+                        &plane,
+                        &format!("{body} bridge profile"),
+                        plan.bridge(tile),
+                        None,
+                    )?;
+                    let bridge_feature = extrude(
+                        &plane,
+                        bridge_sketch,
+                        design.bridge_thickness_mm,
+                        &body,
+                        false,
+                    )?;
+                    let tooth = plan.teeth(tile).next().ok_or_else(|| {
+                        invalid("tooth_count", "Use at least one tooth per plate.")
+                    })?;
+                    let teeth_sketch = profile(
+                        &plane,
+                        &format!("{body} tooth profiles"),
+                        tooth,
+                        Some((tile.tooth_count, plan.actual_pitch_mm)),
+                    )?;
+                    let teeth_feature =
+                        extrude(&plane, teeth_sketch, design.tooth_depth_mm, &body, true)?;
+                    vec![bridge_sketch, bridge_feature, teeth_sketch, teeth_feature]
+                };
                 strips.push(Strip {
                     body,
                     variant: variant as u32 + 1,
@@ -323,7 +329,7 @@ fn build_model(
                     strip: strip + 1,
                     clearance_mm: design.clearance_mm,
                     bridge_thickness_mm: design.bridge_thickness_mm,
-                    feature_ids: vec![bridge_sketch, bridge_feature, teeth_sketch, teeth_feature],
+                    feature_ids,
                 });
             }
         }
@@ -370,6 +376,130 @@ fn build_model(
     let response =
         json!({"model": model, "plans": plans, "measurement": measures, "interference": collision});
     Ok((model, response))
+}
+
+fn build_arc_strip(
+    design: &Design,
+    plan: &Plan,
+    strip: u32,
+    body: &str,
+) -> Result<Vec<u64>, PluginError> {
+    let (origin, dir) = design.arc_axis();
+    let axis = json!({"origin": origin.map(mm), "dir": dir});
+    let degrees = |length: f64| (length / design.arc_radius_mm).to_degrees();
+    let start = design.arc_plane(strip, 0.0);
+    let bridge_sketch = profile(
+        &start,
+        &format!("{body} bridge section"),
+        plan.arc_bridge_section(design.bridge_thickness_mm),
+        None,
+    )?;
+    let bridge_feature = revolve(
+        bridge_sketch,
+        &axis,
+        degrees(plan.centreline_length_mm),
+        body,
+        &format!("{body} bridge arc"),
+        false,
+    )?;
+    let mut ids = vec![bridge_sketch, bridge_feature];
+
+    let seed = format!("{body} tooth seed");
+    for (i, (a, b, section)) in plan
+        .arc_tooth_sections(design.tooth_depth_mm)
+        .into_iter()
+        .enumerate()
+    {
+        let name = format!("{seed} {}", i + 1);
+        let profile_id = profile(
+            &design.arc_plane(strip, a),
+            &format!("{name} profile"),
+            section,
+            None,
+        )?;
+        ids.push(profile_id);
+        ids.push(revolve(
+            profile_id,
+            &axis,
+            degrees(b - a),
+            &seed,
+            &name,
+            i > 0,
+        )?);
+    }
+    let pattern = host(
+        "solid.pattern.circular",
+        json!({
+            "bodies": [seed],
+            "axis": axis,
+            "count": plan.tooth_count,
+            "angle": degrees(plan.actual_pitch_mm * f64::from(plan.tooth_count - 1)),
+            "body_name_template": format!("{body} tooth {{i}}"),
+            "name": format!("{body} tooth pattern")
+        }),
+    )?;
+    ids.push(required_id(&pattern, "feature")?);
+    let mut tools = vec![seed];
+    tools.extend((1..plan.tooth_count).map(|i| format!("{body} tooth {i}")));
+    let joined = host(
+        "solid.combine",
+        json!({
+            "target": body, "tools": tools, "operation": "join", "name": format!("{body} tooth union")
+        }),
+    )?;
+    if joined["changed_bodies"]
+        .as_array()
+        .is_none_or(|names| !names.iter().any(|name| name == body))
+        || joined["created_bodies"]
+            .as_array()
+            .is_some_and(|names| !names.is_empty())
+    {
+        return Err(invalid(
+            "geometry",
+            "The arc teeth did not join the bridge into one closed strip.",
+        ));
+    }
+    ids.push(required_id(&joined, "feature")?);
+    Ok(ids)
+}
+
+fn revolve(
+    sketch: u64,
+    axis: &Value,
+    angle: f64,
+    body: &str,
+    name: &str,
+    join: bool,
+) -> Result<u64, PluginError> {
+    let mut args = json!({
+        "sketch": sketch, "axis": axis, "angle": angle, "name": name,
+        "operation": if join { "join" } else { "new" }
+    });
+    if join {
+        args["targets"] = json!([body]);
+    } else {
+        args["body_name"] = json!(body);
+    }
+    let reply = host("solid.revolve", args)?;
+    let names = if join {
+        &reply["changed_bodies"]
+    } else {
+        &reply["created_bodies"]
+    };
+    if names
+        .as_array()
+        .is_none_or(|names| !names.iter().any(|name| name == body))
+        || (join
+            && reply["created_bodies"]
+                .as_array()
+                .is_some_and(|names| !names.is_empty()))
+    {
+        return Err(invalid(
+            "geometry",
+            format!("Revolve did not create the expected arc solid '{body}'."),
+        ));
+    }
+    required_id(&reply, "feature")
 }
 
 fn profile<const N: usize>(

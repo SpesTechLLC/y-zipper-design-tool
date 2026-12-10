@@ -1,0 +1,1 @@
+{"entry":"generate","params":{"path":"arc","arc_radius_mm":60,"bend_angle_deg":45,"pitch_mm":12},"expect":{"reply":{"result":{"plans":[{"tooth_count":3,"expected_bodies":3}],"interference":{"count":0}}},"model":{"body_count":3}}}
