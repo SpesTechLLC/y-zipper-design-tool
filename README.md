@@ -1,16 +1,18 @@
 # Y-Zipper for SolidCraft
 
-Design three-sided zipper strips in SolidCraft 0.58.0. The same Rust/WASM plugin runs from the Model ribbon, the CLI and SolidCraft’s native MCP server.
+Design three-sided zipper strips, tapered sliders and straight joints in SolidCraft 0.58.0. The same Rust/WASM plugin runs from the Model ribbon, the CLI and SolidCraft’s native MCP server.
 
 ![100 mm assembled Y-Zipper, rendered from its SolidCraft model](examples/images/straight-100.png)
 
 ## Install and make a model
 
-1. Get `y-zipper-0.1.0.zip` from the review materials. In SolidCraft, open **Preferences → Plugins → Install plugin…** and select the ZIP.
+1. Get `y-zipper-0.2.0.zip` from the review materials. In SolidCraft, open **Preferences → Plugins → Install plugin…** and select the ZIP.
 2. Open a new design. In **Model → Plugins**, choose **Generate Y-Zipper**. The default is a 100 mm straight assembly. Select `flat` for a straight, laid-out set or `arc` for a curved assembled model. **Validate Design** returns the resolved pitch, tooth count and plate layout.
 3. Save as `.sc` to keep the model ID and settings. Use **Regenerate Model** with that ID to change dimensions. Use SolidCraft’s **Export** command for STEP, STL or 3MF.
 
 For the first print, use **Generate Fit Coupons → fit**. See the [user guide](docs/user-guide.md) for the starting settings and export workflow. The v0.1.0 tooth profile is experimental. CAD tests cover geometry and interferences. Fit, stiffness and durability still need physical tests.
+
+In v0.2.0, use **Generate Slider** or **Generate Joint** with the ID of a straight model or enter its section dimensions. The sample directory contains editable fittings and a reproducible A1 kit workflow. [Fitting and print guide](docs/fittings.ja.md) · [Native fitting examples](examples/fittings/README.md)
 
 ## Use with Codex or another MCP client
 

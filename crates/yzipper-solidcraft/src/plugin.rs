@@ -1,7 +1,10 @@
+mod fittings;
+
 use std::collections::{BTreeMap, BTreeSet};
 
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
+use yzipper_core::fittings::FittingKind;
 use yzipper_core::{
     Coupon, Design, Invalid, Mode, Path, Plan, Plane, ROW_GAP, VERSION, coupon_designs,
 };
@@ -20,6 +23,10 @@ struct Plugin;
 struct Registry {
     next: u32,
     models: BTreeMap<String, Model>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    fittings: BTreeMap<String, fittings::Fitting>,
+    #[serde(default)]
+    next_fitting: u32,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -58,7 +65,7 @@ impl Guest for Plugin {
                 "paths": ["straight", "arc"],
                 "modes": ["zipped", "flat"],
                 "entries": ["describe", "validate", "generate", "inspect", "regenerate",
-                    "list-presets", "generate-test-piece", "list-models", "remove"],
+                    "list-presets", "generate-test-piece", "list-models", "remove", "validate-fitting", "generate-slider", "generate-joint"],
                 "limits": {"teeth_per_strip": yzipper_core::MAX_TEETH, "models_per_design": MAX_MODELS},
                 "defaults": Design::default(),
                 "fit_verification": "CAD only. Print a short fit coupon before fabricating longer strips."
@@ -69,6 +76,9 @@ impl Guest for Plugin {
                 json!({"valid": true, "design": design, "plan": validate(&design)?})
             }
             "generate" => generate(parse_design(params)?, None)?,
+            "validate-fitting" => fittings::execute(None, params)?,
+            "generate-slider" => fittings::execute(Some(FittingKind::Slider), params)?,
+            "generate-joint" => fittings::execute(Some(FittingKind::Joint), params)?,
             "generate-test-piece" => {
                 let kind = if params["kind"].is_null() {
                     Coupon::Fit
@@ -79,18 +89,32 @@ impl Guest for Plugin {
             }
             "list-models" => {
                 let storage = read_registry()?;
-                json!({"models": storage.models.values().collect::<Vec<_>>()})
+                json!({"models": storage.models.values().collect::<Vec<_>>(), "fittings": storage.fittings.values().collect::<Vec<_>>()})
             }
             "inspect" => {
                 let input: ModelId = from_value("model_id", params)?;
-                inspect(model(&read_registry()?, &input.model_id)?)?
+                let storage = read_registry()?;
+                if let Some(fitting) = storage.fittings.get(&input.model_id) {
+                    json!({
+                        "fitting": fitting,
+                        "measurement": fittings::measure(&fitting.body)?,
+                        "design_token": decode::<Value>("design_token", &design_state::get_token()?)?
+                    })
+                } else {
+                    inspect(model(&storage, &input.model_id)?)?
+                }
             }
             "regenerate" => regenerate(params)?,
             "remove" => {
                 let input: ModelId = from_value("model_id", params)?;
                 let mut storage = read_registry()?;
-                remove_geometry(model(&storage, &input.model_id)?)?;
-                storage.models.remove(&input.model_id);
+                if let Some(fitting) = storage.fittings.get(&input.model_id) {
+                    remove_owned([(fitting.body.as_str(), fitting.feature_ids.as_slice())])?;
+                    storage.fittings.remove(&input.model_id);
+                } else {
+                    remove_geometry(model(&storage, &input.model_id)?)?;
+                    storage.models.remove(&input.model_id);
+                }
                 save_registry(&storage)?;
                 json!({"removed": input.model_id})
             }
@@ -144,7 +168,7 @@ fn read_registry() -> Result<Registry, PluginError> {
     if info["document"].is_null() {
         return Ok(Registry::default());
     }
-    if info["format"].as_u64() != Some(1) {
+    if !matches!(info["format"].as_u64(), Some(1 | 2)) {
         return Err(invalid(
             "storage",
             "Open this design with the Y-Zipper version that wrote its data.",
@@ -188,6 +212,12 @@ fn generate(design: Design, coupon: Option<Coupon>) -> Result<Value, PluginError
 fn regenerate(input: Value) -> Result<Value, PluginError> {
     let p: ModelId = from_value("model_id", input.clone())?;
     let mut storage = read_registry()?;
+    if storage.fittings.contains_key(&p.model_id) {
+        return Err(invalid(
+            "model_id",
+            "Use generate-slider or generate-joint to create a fitting with different parameters.",
+        ));
+    }
     let old = model(&storage, &p.model_id)?;
     if old.coupon.is_some() {
         return Err(invalid(
@@ -220,35 +250,42 @@ fn regenerate(input: Value) -> Result<Value, PluginError> {
 }
 
 fn remove_geometry(model: &Model) -> Result<(), PluginError> {
-    for strip in &model.strips {
-        let result = host("model.body_features", json!({"body": strip.body}))?;
+    remove_owned(
+        model
+            .strips
+            .iter()
+            .map(|s| (s.body.as_str(), s.feature_ids.as_slice())),
+    )
+}
+fn remove_owned<'a>(
+    bodies: impl IntoIterator<Item = (&'a str, &'a [u64])>,
+) -> Result<(), PluginError> {
+    let mut owned = BTreeSet::new();
+    for (body, feature_ids) in bodies {
+        let result = host("model.body_features", json!({"body": body}))?;
         let Some(features) = result["bodies"][0]["features"].as_array() else {
             return Err(invalid(
                 "model_id",
-                format!("Body '{}' is missing or renamed.", strip.body),
+                format!("Body '{}' is missing or renamed.", body),
             ));
         };
         if features.is_empty()
             || !features.iter().all(|feature| {
                 feature["id"]
                     .as_u64()
-                    .is_some_and(|id| strip.feature_ids.contains(&id))
+                    .is_some_and(|id| feature_ids.contains(&id))
             })
         {
             return Err(invalid(
                 "model_id",
                 format!(
                     "Body '{}' was edited outside Y-Zipper. Undo those edits or generate a new model.",
-                    strip.body
+                    body
                 ),
             ));
         }
+        owned.extend(feature_ids.iter().copied());
     }
-    let owned: BTreeSet<_> = model
-        .strips
-        .iter()
-        .flat_map(|s| s.feature_ids.iter().copied())
-        .collect();
     let reply = host("timeline.delete", json!({"features": owned}))?;
     let deleted: BTreeSet<u64> = from_value("deleted", reply["deleted"].clone())?;
     if deleted != owned

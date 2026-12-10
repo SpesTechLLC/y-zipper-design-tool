@@ -1,0 +1,22 @@
+{
+  "entry": "validate-fitting",
+  "params": {
+    "kind": "joint",
+    "width_mm": 30,
+    "tooth_depth_mm": 3,
+    "insertion_mm": 17
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "valid": true,
+        "plan": {
+          "kind": "joint"
+        }
+      }
+    },
+    "model": {
+      "body_count": 0
+    }
+  }
+}

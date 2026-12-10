@@ -1,0 +1,18 @@
+{
+  "entry": "generate-slider",
+  "expect": {
+    "reply": {
+      "result": {
+        "fitting": {
+          "id": "YZ-F001",
+          "plan": {
+            "kind": "slider"
+          }
+        }
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

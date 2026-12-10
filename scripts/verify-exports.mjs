@@ -62,7 +62,7 @@ for (const name of (await readdir(directory)).filter((file) => /\.(stl|3mf)$/i.t
   ]));
   assert(insert.created_bodies.length > 0);
   assert(measurement.bodies.every(({ bbox }) => bbox.min.every(Number.isFinite) && bbox.max.every(Number.isFinite)));
-  if (/^(fit|clearance|bridge|split)-/.test(name)) {
+  if (/^(fit|clearance|bridge|split|slider|joint)(-|\.)/.test(name)) {
     for (const { bbox } of measurement.bodies) {
       assert(bbox.min.every((value) => value >= -0.001), `${name}: below build plate: ${JSON.stringify(bbox)}`);
       assert(bbox.max.every((value) => value <= 256.001), `${name}: exceeds build plate: ${JSON.stringify(bbox)}`);

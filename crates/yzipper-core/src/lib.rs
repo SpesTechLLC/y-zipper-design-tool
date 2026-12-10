@@ -1,5 +1,7 @@
 //! CAD-independent tooth profiles, validation and build-plate layout.
 
+pub mod fittings;
+
 use serde::{Deserialize, Serialize};
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
