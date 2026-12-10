@@ -1,0 +1,43 @@
+{
+  "id": "y-zipper-original",
+  "name": "Y-Zipper Original for SolidCraft",
+  "version": "0.3.0",
+  "description": "Generate print-ready straight strips or sliders from the author’s original 3MF.",
+  "capabilities": ["formats@0.2"],
+  "runtime": {
+    "module": "y-zipper-original.wasm",
+    "commands": [],
+    "limits": {
+      "fuel": 50000000000,
+      "memory_mib": 128,
+      "deadline_ms": 30000
+    },
+    "entries": [{
+      "name": "generate",
+      "kind": "importer",
+      "label": "Generate from Original Y-Zipper",
+      "extensions": ["3mf"],
+      "file_first": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "plate": {
+            "type": "string",
+            "title": "Parts",
+            "enum": ["strips", "slider"],
+            "default": "strips"
+          },
+          "length_mm": {
+            "type": "number",
+            "title": "Strip length (mm)",
+            "description": "Rounded to the nearest complete 3.92 mm period. Leave blank for 224.18 mm.",
+            "minimum": 32.1,
+            "maximum": 247.7,
+            "x-solidcraft-visible-when": {"field": "plate", "eq": "strips"}
+          }
+        },
+        "additionalProperties": false
+      }
+    }]
+  }
+}

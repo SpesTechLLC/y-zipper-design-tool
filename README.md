@@ -1,5 +1,7 @@
 # Y-Zipper for SolidCraft
 
+**Y-Zipper Original for SolidCraft** builds straight strips and the two-module slider directly from the author's MakerWorld 3MF. Select the strip length to repeat the original 3.92 mm pitch. The importer works from the SolidCraft menu and through `file.import` in MCP. [Original geometry guide (Japanese)](docs/original.ja.md)
+
 Design three-sided zipper strips, tapered sliders and straight joints in SolidCraft 0.58.0. The same Rust/WASM plugin runs from the Model ribbon, the CLI and SolidCraft’s native MCP server.
 
 ![100 mm assembled Y-Zipper, rendered from its SolidCraft model](examples/images/straight-100.png)

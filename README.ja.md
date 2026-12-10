@@ -1,5 +1,7 @@
 # Y-Zipper for SolidCraft
 
+作者版の形状で直線ストリップや着脱式スライダーを作る場合は、**Y-Zipper Original for SolidCraft** を使います。MakerWorldの作者版3MFを入力し、幅と歯の形を保ったままストリップの長さを選べます。[作者版の操作ガイド](docs/original.ja.md)
+
 SolidCraft上で、3本のストリップから成るY-Zipperを設計するプラグインです。直線と円弧の組み立て、直線の平面展開、短い試験片をネイティブソリッドとして生成します。［モデル］リボンとSolidCraft標準MCPが同じRust/WASMの設計ロジックを使います。
 
 ![SolidCraftが生成した100 mm直線型](examples/images/straight-100.png)
@@ -14,4 +16,4 @@ Codexには「SolidCraftの `y-zipper.validate` で全長300 mm、断面幅30 mm
 
 v0.2.0では **Generate Slider** と **Generate Joint** で現行の直線ストリップ用の試作品を生成できます。[部品の使い方とA1用キット](docs/fittings.ja.md)
 
-歯は交互の突起が噛み合う試験形状です。Grasshopperのボールとソケット、原型の着脱式スライダー、曲線展開や分割継手は今後の対象です。[上流解析](docs/upstream-analysis.md)・[検証結果](docs/validation.md)・[ロードマップ](docs/roadmap.md)
+v0.2.0の歯は、交互の突起がかみ合う試験形状です。[上流解析](docs/upstream-analysis.md)・[検証結果](docs/validation.md)・[ロードマップ](docs/roadmap.md)
