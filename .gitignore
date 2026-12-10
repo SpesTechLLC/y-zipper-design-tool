@@ -21,3 +21,8 @@ ehthumbs.db
 *.swp
 *.swo
 *~
+
+# Rust and locally built package
+/target/
+/dist/
+/plugin/y-zipper/*.wasm
