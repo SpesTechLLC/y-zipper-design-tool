@@ -1,7 +1,7 @@
 {
   "id": "y-zipper-direct",
   "name": "Y-Zipper Direct for SolidCraft",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Generate straight Y-Zipper rails and a two-part locking slider as native SolidCraft solids.",
   "capabilities": [
     "commands@0.2",
@@ -28,6 +28,7 @@
       "solid.box",
       "solid.extrude",
       "solid.fillet",
+      "solid.chamfer",
       "solid.sphere",
       "solid.pattern.rectangular",
       "solid.pattern.circular",
@@ -59,6 +60,15 @@
               "maximum": 2,
               "default": 0.8,
               "title": "Flexible bridge thickness"
+            },
+            "print_chamfer_mm": {
+              "type": "number",
+              "unit": "mm",
+              "minimum": 0,
+              "maximum": 0.5,
+              "default": 0.3,
+              "title": "Print chamfer",
+              "description": "Edge relief at the tooth's first layer, rounded to 0.01 mm. Enter 0 to omit it."
             },
             "layout": {
               "type": "string",
@@ -98,6 +108,15 @@
               "default": 0.8,
               "title": "Flexible bridge thickness"
             },
+            "print_chamfer_mm": {
+              "type": "number",
+              "unit": "mm",
+              "minimum": 0,
+              "maximum": 0.5,
+              "default": 0.3,
+              "title": "Print chamfer",
+              "description": "Edge relief at the tooth's first layer, rounded to 0.01 mm. Enter 0 to omit it."
+            },
             "layout": {
               "type": "string",
               "enum": [
@@ -128,6 +147,15 @@
               "maximum": 0.6,
               "default": 0.38,
               "title": "Running clearance"
+            },
+            "print_chamfer_mm": {
+              "type": "number",
+              "unit": "mm",
+              "minimum": 0,
+              "maximum": 0.5,
+              "default": 0.3,
+              "title": "Print chamfer",
+              "description": "Edge relief at the print flange and the rail inlet, rounded to 0.01 mm. Enter 0 to omit it."
             }
           },
           "additionalProperties": false,

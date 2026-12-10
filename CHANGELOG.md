@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.2 · Adjustable print chamfers
+
+- Added a 0–0.50 mm print chamfer to the underside of each tooth and the slider's flange edges and converger inlet. The default is 0.30 mm.
+- Verified the relieved tooth edge, first-layer bridge, guide passages and lock capture in SolidCraft.
+
 ## v0.4.1 · Print-oriented geometry
 
 - Moved the flexible rail bridge down to the first layer and cut two shallow, sloped grooves alongside it.

@@ -1,5 +1,11 @@
 # Validation
 
+## v0.4.2 print chamfers on Windows
+
+SolidCraft tested the rail chamfer at 0, 0.01, 0.30 and 0.50 mm, and the slider at 0.01, 0.30 and 0.50 mm. The direct MCP tests check that a tooth tip clears a probe at first-layer height and contacts it above the bevel, that the flexible bridge still reaches the first layer, and that the guides and rotary lock still fit in CAD. The default print samples had no timeline warnings and reimported as three closed rail meshes and two closed slider meshes.
+
+Bambu Studio sliced the two default 0.30 mm chamfer plates without warnings using the A1 0.4 mm nozzle and 0.20 mm Standard profiles. The TPU rail plate reported 32 s of bridge toolpaths and the PLA slider plate reported 209 s. Printed fit and first-layer appearance remain unverified.
+
 ## v0.4.1 print-oriented geometry on Windows
 
 The direct MCP test checks for material between teeth at first-layer height, three closed rail bodies in both layouts, the swept slider passages, and the insertion, rotation and axial capture of the lock. The 3MF round trips produced three closed rail meshes and two closed slider meshes.

@@ -1,0 +1,17 @@
+{
+  "entry": "generate-locking-slider",
+  "params": {
+    "running_clearance_mm": 0.6,
+    "print_chamfer_mm": 0.5
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "print_chamfer_mm": 0.5
+      }
+    },
+    "model": {
+      "body_count": 2
+    }
+  }
+}

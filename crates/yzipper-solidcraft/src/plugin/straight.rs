@@ -31,6 +31,7 @@ pub(super) fn validate(params: Value) -> Result<Value, PluginError> {
         "tooth_height_mm": WALL,
         "teeth_per_rail": rail.teeth_per_rail,
         "bridge_thickness_mm": rail.bridge_thickness_mm,
+        "print_chamfer_mm": rail.print_chamfer_mm,
         "ball_diameter_mm": 2.0 * BALL_RADIUS,
         "socket_diameter_mm": 2.0 * SOCKET_RADIUS
     }))
@@ -66,6 +67,10 @@ pub(super) fn rails(params: Value) -> Result<Value, PluginError> {
             "radius": 0.72, "tangent_chain": false
         }),
     )?;
+    // The rounded outline is tangent through the wave and the four tip fillets.
+    // Cutting the bed edge here keeps the later guide cuts and bridge intact.
+    let tip = [x + TOOTH_AXIAL / 2.0, y + HALF_WIDTH, 0.0];
+    chamfer(&tooth, "bed relief", [tip], rail.print_chamfer_mm, true)?;
     for (op, suffix, across, radius) in [
         ("join", "ball node", SEAT, BALL_RADIUS),
         ("cut", "ball socket", -SEAT, SOCKET_RADIUS),
@@ -123,7 +128,12 @@ pub(super) fn rails(params: Value) -> Result<Value, PluginError> {
     feature(command, pattern)?;
     let bodies = (1..=3).map(|i| format!("{label} {i}")).collect::<Vec<_>>();
     let measurement = checked_bodies(&bodies)?;
-    Ok(json!({"bodies": bodies, "length_mm": rail.length(), "measurement": measurement}))
+    Ok(json!({
+        "bodies": bodies,
+        "length_mm": rail.length(),
+        "print_chamfer_mm": rail.print_chamfer_mm,
+        "measurement": measurement
+    }))
 }
 
 // Roofs slope inward over the two shallow guides. The solid centre between
@@ -210,20 +220,19 @@ fn tooth_blank(body: &str, origin: [f64; 3]) -> Result<(), PluginError> {
 
 pub(super) fn slider(params: Value) -> Result<Value, PluginError> {
     let settings: SliderSettings = from_value("params", params)?;
-    let clearance = settings
-        .validate()
-        .map_err(geometry_input)?
-        .running_clearance_mm;
+    let settings = settings.validate().map_err(geometry_input)?;
     let (label, x) = next_location("Y-Zipper slider")?;
     let names = [format!("{label} converger"), format!("{label} separator")];
     // Lay both modules on their wide flange. Rotation about X keeps each
     // print transform rigid and leaves the mating handedness intact.
-    converger(&names[0], [x + 57.0, 58.0], clearance)?;
-    separator(&names[1], [x + 170.0, 58.0], clearance)?;
+    converger(&names[0], [x + 57.0, 58.0], settings)?;
+    separator(&names[1], [x + 170.0, 58.0], settings)?;
     let measurement = checked_bodies(&names)?;
     Ok(json!({
         "bodies": names, "lock_rotation_deg": LOCK_TURN,
-        "running_clearance_mm": clearance, "measurement": measurement
+        "running_clearance_mm": settings.running_clearance_mm,
+        "print_chamfer_mm": settings.print_chamfer_mm,
+        "measurement": measurement
     }))
 }
 
@@ -246,6 +255,20 @@ impl OnBed {
 
     fn point(self, xy: [f64; 2], z: f64) -> [f64; 3] {
         [self.center[0] + xy[0], self.center[1] - xy[1], self.top - z]
+    }
+
+    fn bed_chamfer(
+        self,
+        body: &str,
+        outline: [[f64; 2]; 6],
+        distance: f64,
+    ) -> Result<(), PluginError> {
+        let midpoints: [_; 6] = std::array::from_fn(|i| {
+            let [x1, y1] = outline[i];
+            let [x2, y2] = outline[(i + 1) % outline.len()];
+            self.point([(x1 + x2) / 2.0, (y1 + y2) / 2.0], self.top)
+        });
+        chamfer(body, "bed flange relief", midpoints, distance, false)
     }
 
     fn loft<const N: usize>(
@@ -303,7 +326,8 @@ impl OnBed {
     }
 }
 
-fn converger(body: &str, center: [f64; 2], clearance: f64) -> Result<(), PluginError> {
+fn converger(body: &str, center: [f64; 2], settings: SliderSettings) -> Result<(), PluginError> {
+    let clearance = settings.running_clearance_mm;
     let bed = OnBed {
         center,
         top: MOUTH_Z,
@@ -317,6 +341,7 @@ fn converger(body: &str, center: [f64; 2], clearance: f64) -> Result<(), PluginE
         [lip, MOUTH_Z],
         shoulder,
     )?;
+    bed.bed_chamfer(body, shoulder, settings.print_chamfer_mm)?;
     bed.loft(
         body,
         &format!("{body} flared shell"),
@@ -329,6 +354,23 @@ fn converger(body: &str, center: [f64; 2], clearance: f64) -> Result<(), PluginE
         &format!("{body} three rail guide passage"),
         "cut",
         apron.map(|z| (z, converger_passage(z, clearance))),
+    )?;
+    let outline = converger_passage(MOUTH_Z, clearance);
+    let points_per_side = outline.len() / 3;
+    let inlet: [_; 6] = std::array::from_fn(|i| {
+        // The two shoulder edges flank the guide keys on each side.
+        let side = i / 2;
+        let edge = side * points_per_side + (i % 2) * (points_per_side - 2);
+        let [ax, ay] = outline[edge];
+        let [bx, by] = outline[edge + 1];
+        bed.point([(ax + bx) / 2.0, (ay + by) / 2.0], MOUTH_Z)
+    });
+    chamfer(
+        body,
+        "rail inlet lead-in",
+        inlet,
+        settings.print_chamfer_mm,
+        false,
     )?;
 
     for i in 0..3 {
@@ -361,18 +403,21 @@ fn converger(body: &str, center: [f64; 2], clearance: f64) -> Result<(), PluginE
     Ok(())
 }
 
-fn separator(body: &str, center: [f64; 2], clearance: f64) -> Result<(), PluginError> {
+fn separator(body: &str, center: [f64; 2], settings: SliderSettings) -> Result<(), PluginError> {
+    let clearance = settings.running_clearance_mm;
     let bed = OnBed {
         center,
         top: SEPARATOR_TOP,
     };
+    let flange_outline = flange(27.0, 7.0);
     bed.extrude(
         body,
         &format!("{body} flange and three spokes"),
         "new",
         [MOUTH_Z, SEPARATOR_TOP],
-        flange(27.0, 7.0),
+        flange_outline,
     )?;
+    bed.bed_chamfer(body, flange_outline, settings.print_chamfer_mm)?;
     bed.loft(
         body,
         &format!("{body} spreading ramp"),
@@ -484,6 +529,26 @@ fn set_target(args: &mut Value, body: &str, operation: &str) {
 fn feature(command: &str, args: Value) -> Result<(), PluginError> {
     required_id(&host(command, args)?, "feature")?;
     Ok(())
+}
+
+fn chamfer(
+    body: &str,
+    name: &str,
+    edges: impl AsRef<[[f64; 3]]>,
+    distance: f64,
+    tangent_chain: bool,
+) -> Result<(), PluginError> {
+    // A zero setting retains the exact nominal profiles.
+    if distance == 0.0 {
+        return Ok(());
+    }
+    feature(
+        "solid.chamfer",
+        json!({
+            "body": body, "name": format!("{body} {name}"), "edges": edges.as_ref(),
+            "distance": distance, "tangent_chain": tangent_chain
+        }),
+    )
 }
 
 fn next_location(prefix: &str) -> Result<(String, f64), PluginError> {

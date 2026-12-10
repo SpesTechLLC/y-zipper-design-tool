@@ -6,19 +6,20 @@
 
 ## SolidCraftで直接生成する
 
-1. GitHub Actionsの成功した実行で、成果物 `y-zipper-review` から `y-zipper-direct-0.4.1.zip` を取り出します。SolidCraft 0.58.0の［環境設定 → プラグイン］でZIPをインストールします。 [GitHub Actionsのビルド](https://github.com/SpesTechLLC/y-zipper-design-tool/actions/workflows/plugin.yml?query=branch%3Asolidcraft%2Fupstream-geometry)
+1. GitHub Actionsの成功した実行で、成果物 `y-zipper-review` から `y-zipper-direct-0.4.2.zip` を取り出します。SolidCraft 0.58.0の［環境設定 → プラグイン］でZIPをインストールします。 [GitHub Actionsのビルド](https://github.com/SpesTechLLC/y-zipper-design-tool/actions/workflows/plugin.yml?query=branch%3Asolidcraft%2Fupstream-geometry)
 2. ［プラグイン］で **Generate straight rails** を実行します。既定値は各レール8歯、長さ63.58 mmです。**Layout** を `flat` にすると印刷用に平置きされ、`closed` にすると閉じた状態が見られます。
 3. 新規デザインで **Generate locking slider** を実行します。収束部と分離部が印刷向きで並びます。**Running clearance** はガイドと回転ロックの隙間で、既定値は0.38 mmです。
-4. 各デザインを `.sc` で保存し、印刷する場合は3MFに書き出します。v0.4.1ではガイド形状を変更したので、レールとスライダーは同じバージョンで生成します。
+4. **Print chamfer** で印刷向けの面取りを調整します。既定値は0.30 mm、設定範囲は0〜0.50 mm（0.01 mm刻み）です。0 mmで面取りを省略します。レールは歯のベッド側、スライダーはフランジ底面と収束部の入口に適用します。
+5. 各デザインを `.sc` で保存し、印刷する場合は3MFに書き出します。
 
 平置きではレールの連結帯が1層目からベッドに載ります。スライダーは収束部のロック溝を下面に開き、分離部のロックピンに傾斜を付けました。直線レールは8 mmピッチです。作者版との互換性と印刷後の嵌合は未確認です。 [A1でのスライス比較](docs/validation.md#v041-print-oriented-geometry-on-windows) · [カーブやねじれのロードマップ](docs/roadmap.md)
 
 ## ビルドと試し刷り用データ
 
-Rust 1.94.1（`wasm32-unknown-unknown`）、wasm-tools 1.264.0、PowerShell 7、Node.js、SolidCraft CLI 0.58.0で `pwsh -File scripts/build.ps1` を実行します。`dist/y-zipper-direct-0.4.1.zip` ができます。次のコマンドで、8歯のレールとスライダーの `.sc` と3MFを `dist/direct-a1-v0.4.1` に出力できます。
+Rust 1.94.1（`wasm32-unknown-unknown`）、wasm-tools 1.264.0、PowerShell 7、Node.js、SolidCraft CLI 0.58.0で `pwsh -File scripts/build.ps1` を実行します。`dist/y-zipper-direct-0.4.2.zip` ができます。次のコマンドで、8歯のレールとスライダーの `.sc` と3MFを `dist/direct-a1-v0.4.2` に出力できます。
 
 ```powershell
-node scripts/verify-mcp.mjs dist/y-zipper-direct-0.4.1.zip --direct dist/direct-a1-v0.4.1
+node scripts/verify-mcp.mjs dist/y-zipper-direct-0.4.2.zip --direct dist/direct-a1-v0.4.2
 ```
 
 ## 作者版3MFから生成する

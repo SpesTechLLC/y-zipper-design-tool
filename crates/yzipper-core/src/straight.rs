@@ -23,6 +23,8 @@ pub const GROOVE_CENTERS: [f64; 2] = [
     BRIDGE_WIDTH / 2.0 + GROOVE_HALF_WIDTH,
 ];
 pub const ROW_SPACING: f64 = 30.0;
+pub const PRINT_CHAMFER: f64 = 0.3;
+pub const MAX_PRINT_CHAMFER: f64 = 0.5;
 
 const ROOT_3: f64 = 1.732_050_807_568_877_2;
 // The two mid-wall planes of neighbouring strips intersect on this line.
@@ -35,6 +37,7 @@ pub const HALF_WIDTH: f64 = SEAT + 2.1;
 pub struct RailSettings {
     pub teeth_per_rail: u32,
     pub bridge_thickness_mm: f64,
+    pub print_chamfer_mm: f64,
 }
 
 impl Default for RailSettings {
@@ -42,6 +45,7 @@ impl Default for RailSettings {
         Self {
             teeth_per_rail: 8,
             bridge_thickness_mm: 0.8,
+            print_chamfer_mm: PRINT_CHAMFER,
         }
     }
 }
@@ -60,7 +64,10 @@ impl RailSettings {
                 reason: "Choose a bridge thickness from 0.4 to 2.0 mm.".into(),
             });
         }
-        Ok(self)
+        Ok(Self {
+            print_chamfer_mm: validate_print_chamfer(self.print_chamfer_mm)?,
+            ..self
+        })
     }
 
     pub fn length(self) -> f64 {
@@ -94,12 +101,14 @@ pub const HEAD_TOP: f64 = 11.1;
 #[serde(default, deny_unknown_fields)]
 pub struct SliderSettings {
     pub running_clearance_mm: f64,
+    pub print_chamfer_mm: f64,
 }
 
 impl Default for SliderSettings {
     fn default() -> Self {
         Self {
             running_clearance_mm: 0.38,
+            print_chamfer_mm: PRINT_CHAMFER,
         }
     }
 }
@@ -112,8 +121,21 @@ impl SliderSettings {
                 reason: "Choose a running clearance from 0.25 to 0.60 mm.".into(),
             });
         }
-        Ok(self)
+        Ok(Self {
+            print_chamfer_mm: validate_print_chamfer(self.print_chamfer_mm)?,
+            ..self
+        })
     }
+}
+
+fn validate_print_chamfer(distance: f64) -> Result<f64, Invalid> {
+    if !(0.0..=MAX_PRINT_CHAMFER).contains(&distance) {
+        return Err(Invalid {
+            field: "print_chamfer_mm",
+            reason: "Choose a chamfer from 0 to 0.5 mm.".into(),
+        });
+    }
+    Ok((distance * 100.0).round() / 100.0)
 }
 
 pub fn rail_apothem(z: f64) -> f64 {

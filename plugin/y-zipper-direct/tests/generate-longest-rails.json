@@ -2,12 +2,14 @@
   "entry": "generate-straight",
   "params": {
     "teeth_per_rail": 24,
-    "bridge_thickness_mm": 2.0
+    "bridge_thickness_mm": 2.0,
+    "print_chamfer_mm": 0.5
   },
   "expect": {
     "reply": {
       "result": {
-        "length_mm": 191.58
+        "length_mm": 191.58,
+        "print_chamfer_mm": 0.5
       }
     },
     "model": {

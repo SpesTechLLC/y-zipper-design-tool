@@ -351,6 +351,7 @@ async function verifyDirect() {
   const plan = await run("validate-straight", railSettings);
   assert.equal(plan.valid, true);
   assert.equal(plan.length_mm, 63.58);
+  assert.equal(plan.print_chamfer_mm, 0.30);
   const rails = await run("generate-straight", railSettings);
   for (const body of rails.measurement.bodies) {
     assert(body.closed);
@@ -367,6 +368,17 @@ async function verifyDirect() {
   });
   assert.equal((await command("inspect.interference", { bodies: [probe], against: [firstRail.name] })).count, 1);
   await command("edit.undo");
+  // The same tip should clear a probe near the bed and meet it just above
+  // the chamfer. This checks the actual shape rather than the setting alone.
+  for (const [z, expected] of [[0.05, 0], [0.4, 1]]) {
+    const probe = "Tooth tip chamfer probe";
+    await command("solid.box", {
+      corner: [x + 1.6, firstRail.bbox.max[1] - 0.12, z],
+      length: 0.3, width: 0.08, height: 0.1, body_name: probe,
+    });
+    assert.equal((await command("inspect.interference", { bodies: [probe], against: [firstRail.name] })).count, expected);
+    await command("edit.undo");
+  }
   await directRoundTrip("straight-rails-8-teeth", 3);
 
   await command("file.new");

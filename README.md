@@ -6,19 +6,20 @@
 
 ## Generate directly in SolidCraft
 
-1. Open a successful GitHub Actions run for this branch, download the `y-zipper-review` artifact, and extract `y-zipper-direct-0.4.1.zip`. Install the ZIP in SolidCraft 0.58.0 under **Preferences → Plugins → Install plugin…**. [GitHub Actions builds](https://github.com/SpesTechLLC/y-zipper-design-tool/actions/workflows/plugin.yml?query=branch%3Asolidcraft%2Fupstream-geometry)
+1. Open a successful GitHub Actions run for this branch, download the `y-zipper-review` artifact, and extract `y-zipper-direct-0.4.2.zip`. Install the ZIP in SolidCraft 0.58.0 under **Preferences → Plugins → Install plugin…**. [GitHub Actions builds](https://github.com/SpesTechLLC/y-zipper-design-tool/actions/workflows/plugin.yml?query=branch%3Asolidcraft%2Fupstream-geometry)
 2. Open **Plugins → Generate straight rails**. The default makes three 63.58 mm rails with eight teeth each. Choose `flat` for printing or `closed` to see the assembled rod.
 3. In a new design, run **Generate locking slider** to make the converger and separator in print orientation. **Running clearance** controls the gap at the guides and rotary lock. It defaults to 0.38 mm.
-4. Save each design as `.sc` and export it as 3MF for printing. Generate the rails and slider with the same version because v0.4.1 changes the matching guide profiles.
+4. Use **Print chamfer** to adjust the bed-side edges of the teeth, the slider flange undersides, and the converger inlet. The default is 0.30 mm. Choose 0 to 0.50 mm in 0.01 mm increments. Enter 0 to omit the chamfer.
+5. Save each design as `.sc` and export it as 3MF for printing.
 
 The flexible bridge prints on the first layer in the flat layout. The converger has open lock tracks, and the separator's pins have tapered shoulders. The straight rails use an 8 mm pitch. Printed fit and interchangeability with the author's parts are unverified. [A1 slice comparison](docs/validation.md#v041-print-oriented-geometry-on-windows) · [Curved and twisted rails roadmap](docs/roadmap.md)
 
 ## Build and export test pieces
 
-Use Rust 1.94.1 with the `wasm32-unknown-unknown` target, wasm-tools 1.264.0, PowerShell 7, Node.js, and SolidCraft CLI 0.58.0. Run `pwsh -File scripts/build.ps1` to create `dist/y-zipper-direct-0.4.1.zip`. Export the eight-tooth rails and both slider modules as `.sc` and 3MF with the following command.
+Use Rust 1.94.1 with the `wasm32-unknown-unknown` target, wasm-tools 1.264.0, PowerShell 7, Node.js, and SolidCraft CLI 0.58.0. Run `pwsh -File scripts/build.ps1` to create `dist/y-zipper-direct-0.4.2.zip`. Export the eight-tooth rails and both slider modules as `.sc` and 3MF with the following command.
 
 ```powershell
-node scripts/verify-mcp.mjs dist/y-zipper-direct-0.4.1.zip --direct dist/direct-a1-v0.4.1
+node scripts/verify-mcp.mjs dist/y-zipper-direct-0.4.2.zip --direct dist/direct-a1-v0.4.2
 ```
 
 ## Generate from the author's 3MF

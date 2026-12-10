@@ -1,0 +1,17 @@
+{
+  "entry": "generate-straight",
+  "params": {
+    "teeth_per_rail": 3,
+    "print_chamfer_mm": 0
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "print_chamfer_mm": 0
+      }
+    },
+    "model": {
+      "body_count": 3
+    }
+  }
+}
